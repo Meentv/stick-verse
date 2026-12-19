@@ -1,7 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import type { GameBridge } from '../game/core/GameBridge';
-import { GameRuntime } from '../game/core/GameRuntime';
+import type { GameRuntime } from '../game/core/GameRuntime';
 import type { GameAction } from '../game/input/ActionInput';
 import type { GameSession } from '../game/state/GameSession';
 
@@ -33,10 +33,24 @@ export function GameCanvas({ bridge, session, initialPosition = { x: 160, y: 400
   useEffect(() => {
     const mount = mountRef.current;
     if (!mount) return;
-    const runtime = new GameRuntime(mount, bridge, initialPosition, session);
-    runtimeRef.current = runtime;
+    let cancelled = false;
+    let runtime: GameRuntime | null = null;
+    bridge.update({ status: 'loading', message: 'Loading game runtime…' });
+    void import('../game/core/GameRuntime')
+      .then(({ GameRuntime: Runtime }) => {
+        if (cancelled) return;
+        runtime = new Runtime(mount, bridge, initialPosition, session);
+        runtimeRef.current = runtime;
+      })
+      .catch((error: unknown) => {
+        if (cancelled) return;
+        const detail = error instanceof Error ? error.message : 'Unknown runtime loading error.';
+        bridge.update({ status: 'error', message: `Could not load the game runtime. ${detail}` });
+      });
     return () => {
-      runtime.destroy();
+      cancelled = true;
+      runtime?.destroy();
+      runtime = null;
       runtimeRef.current = null;
     };
   }, [bridge, session, initialPosition.x, initialPosition.y]);

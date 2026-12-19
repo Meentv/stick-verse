@@ -1,8 +1,8 @@
 # AETHERION WORLD-MAP DESIGN SPECIFICATION
 
-**Status:** IN DEVELOPMENT — proposed geography pending approval  
+**Status:** IN DEVELOPMENT — proposed geography pending approval; selected map concept requires clean-label revision  
 **Date:** 2026-12-18  
-**Artwork/playable map:** No concept illustration or Tiled export; functional React map and six runtime-graybox Verdant locations exist
+**Artwork/playable map:** One 1408×768 labelled concept PNG exists at `public/assets/concepts/world/concept_aetherion_world-map_v01.png`; it has baked-in labels, is not clean/localisable or functional/playable data, and has unverified release permission. No Tiled export exists; functional React map and six runtime-graybox Verdant locations exist
 
 ## 1. Purpose and separation of deliverables
 

@@ -46,7 +46,8 @@
 .adventure-notification button { pointer-events: auto; border: 0; background: transparent; color: #78c6c2; cursor: pointer; font-size: 1.3rem; }
 .modal-backdrop { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(4 12 12 / 78%); backdrop-filter: blur(5px); }
 .dialogue-panel { display: grid; grid-template-columns: 116px 1fr; gap: 22px; width: min(800px, 100%); max-height: calc(100dvh - 40px); overflow: auto; padding: 26px; border: 1px solid #78c6c2; border-radius: 6px; outline: none; background: linear-gradient(135deg, #172b2a, #101c1b); box-shadow: 0 20px 80px #000a; }
-.dialogue-portrait { display: grid; place-items: center; align-self: start; width: 116px; height: 142px; border: 1px solid #58734d; background: radial-gradient(circle at 50% 35%, #58a6a666, transparent 65%), #244a3a; color: #e7d8b5; font: 4rem Georgia, serif; }
+.dialogue-portrait { display: grid; place-items: center; align-self: start; overflow: hidden; width: 116px; height: 142px; border: 1px solid #58734d; background: radial-gradient(circle at 50% 35%, #58a6a666, transparent 65%), #244a3a; color: #e7d8b5; font: 4rem Georgia, serif; }
+.dialogue-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .dialogue-portrait[data-npc='kael'] { background: radial-gradient(circle at 50% 35%, #b97b3f66, transparent 65%), #40566b; }
 .dialogue-portrait[data-npc='mira'] { background: radial-gradient(circle at 50% 35%, #8aa67b66, transparent 65%), #244a3a; }
 .dialogue-portrait[data-npc='orren'] { background: radial-gradient(circle at 50% 35%, #7b817866, transparent 65%), #17283d; }
@@ -109,14 +110,13 @@
 .touch-controls { align-items: flex-end; }
 
 @media (max-width: 760px) {
-  .adventure-hud { top: 12px; flex-wrap: wrap; gap: 8px 12px; padding: 7px 9px; }
+  .adventure-hud { position: relative; top: auto; left: auto; transform: none; flex-wrap: wrap; gap: 8px 12px; margin: 8px auto 0; padding: 7px 9px; }
   .hud-location { min-width: 120px; }
   .hud-vitals { order: 3; flex-basis: 100%; max-width: none; }
   .hud-actions { margin-left: auto; }
   .hud-actions button { padding: 4px 6px; font-size: 0.6rem; }
-  .enemy-roster { top: 128px; }
-  .adventure-game-wrap:has(.adventure-notification) { margin-bottom: 110px; }
-  .adventure-notification { position: absolute; top: calc(100% + 8px); right: 12px; left: 12px; max-width: none; }
+  .enemy-roster, .trial-panel { position: relative; top: auto; left: auto; transform: none; width: calc(100% - 28px); margin: 8px auto 0; }
+  .adventure-notification { position: relative; top: auto; right: auto; left: auto; width: auto; max-width: none; margin: 8px 12px 0; }
   .enemy-card { grid-template-columns: 1fr 76px 34px; }
   .dialogue-panel { grid-template-columns: 64px 1fr; gap: 14px; padding: 18px; }
   .dialogue-portrait { width: 64px; height: 86px; font-size: 2.4rem; }
@@ -135,7 +135,7 @@
   .hud-level { font-size: 0.75rem; }
   .hud-signature { display: none; }
   .hud-actions button { font-size: 0.55rem; }
-  .trial-panel { top: 142px; left: 12px; width: calc(100% - 24px); }
+  .trial-panel { width: calc(100% - 24px); }
   .touch-controls { gap: 5px; }
   .touch-controls button { min-width: 48px; min-height: 46px; }
   .touch-controls .touch-jump { min-width: 62px; }

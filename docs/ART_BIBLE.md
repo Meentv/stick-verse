@@ -1,16 +1,16 @@
 # STICKVERSE ART BIBLE — PROPOSED VISUAL BASELINE
 
-**Status:** IN DEVELOPMENT — proposed production direction; runtime graybox exists  
+**Status:** IN DEVELOPMENT — proposed production direction; runtime graybox, selected concept references, and scoped Havenwood background/Eira portrait pilots exist  
 **Date:** 2026-12-18  
-**Implementation/assets:** Runtime-drawn graybox and React UI exist; no imported production art/audio assets exist
+**Implementation/assets:** Runtime-drawn graybox and React UI remain the baseline; three selected Visual Anchor references, an additional Eira reference, one 960×540 Havenwood far-background WebP, and one 232×284 Eira dialogue-portrait WebP exist. No production sprite sheets, tilesets, Tiled exports, font packages, or audio assets exist; generated-image licences remain unverified
 
 ## 1. Audit and purpose
 
 At base commit `ffcf55016627203622162424302f11441ef7bd58`, the repository contained no images, sprites, tilemaps, fonts, audio, UI, or running game. That historical audit is not the current state: the project now has a running Phaser/React game, runtime-drawn graybox scenery/characters/effects, functional interface flows, and six playable Verdant Reach graybox maps.
 
-No imported production sprite sheets, Tiled exports, font packages, concept illustrations, music, or sound effects exist. The written brief establishes the desired experience; this document converts it into proposed, testable art rules. Current graybox shapes are implementation placeholders, not approval of this production visual baseline.
+No imported production sprite sheets, Tiled exports, font packages, music, or sound effects exist. Three user-selected Visual Anchor references and an additional Eira reference exist with documented clean-map, aspect-ratio, modular-rig, and alpha/segmentation limitations. A separately exported Havenwood far-background WebP (V1) and Eira dialogue-portrait WebP (V2) have scoped Chromium browser verification; neither completes its asset class. The written brief establishes the desired experience; this document converts it into proposed, testable art rules. Current graybox shapes are implementation placeholders, not approval of every proposal in this baseline.
 
-This baseline governs future concept art and production assets. It does not claim that any production asset has been generated, licensed, imported, or verified in Phaser.
+This baseline governs future concept art and production assets. Concept selection is not technical acceptance or a verified release licence. See `ASSET_MANIFEST.md` and `VISUAL_PRODUCTION_PLAN.md` for the exact asset boundary and evidence.
 
 ## 2. Visual thesis
 
@@ -213,7 +213,8 @@ No commercial or anime soundtrack may be assumed licensed. Every audio/font/imag
 
 ## 15. Current boundary
 
-- **Completed:** Written visual baseline and QC rules drafted for review.
-- **Next:** Approval, then the small first concept batch in `ASSET_PRODUCTION_CHECKLIST.md`; runtime style validation follows A0.
-- **New canon:** None. All specific dimensions, palettes, proportions, and cast visual seeds here are proposals.
+- **Completed for scoped increments:** Written visual baseline/QC rules; three selected Visual Anchor references and an additional Eira reference inspected/manifested; V1 Havenwood background and V2 Eira dialogue portrait integrated with fallbacks. Final required suite: **44/44 units, 19/19 Canvas, 1/1 WebGL smoke, strict typecheck, and build**. A derived Eira world sprite failed gameplay readability and was removed.
+- **Next:** Review/revise Eira portrait artefacts/licence and produce remaining NPC portraits one at a time; correct the clean map and 16:9 Havenwood references; approve the modular rig before sprite/animation production; profile combat/boss scenes, hardware WebGL, physical mobile devices, and long-session memory.
+- **New canon:** None. The Eira portrait is a scoped visual pilot, not approval of the proposed cast seed or story canon. All specific dimensions, palettes, proportions, and cast visual seeds here remain proposals.
+- **Release boundary:** V1/V2 are local development pilots, not release integration. The assistant-proposed Eira image is not user-selected or final art/licence approved; art and licence approval must precede release use.
 - **Dependencies:** Approved art direction → reference production → technical import tests → cleaned production assets → manifest/licence/QC records.

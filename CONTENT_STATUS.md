@@ -2,7 +2,7 @@
 
 **Last updated:** 2026-12-18  
 **Game / save schema:** 0.3.0 / 2  
-**Overall project state:** IN DEVELOPMENT — playable graybox first-chapter route with a real chapter ending; full game not complete
+**Overall project state:** IN DEVELOPMENT — playable graybox first-chapter route with scoped lazy-loading, vendor-splitting, Havenwood background, Eira dialogue-portrait, and mobile-readability increments; full game and production asset set not complete
 
 ## Status meanings
 
@@ -33,8 +33,10 @@ A scoped VERIFIED row is not a claim that its milestone, full feature, full stor
 | Thornwarden | VERIFIED for current graybox boss | Introduction, three phases, named telegraphs, deterministic patterns, recovery openings, pulse interruption/resistance, retry, one-time reward, and no post-ending respawn pass; audio/rematch/full balance absent |
 | Chapter conclusion and post-chapter state | VERIFIED for first chapter only | Return to Eira, completed quest/journal, ending panel, ending save/reload, post-chapter dialogue, and fast travel pass; no full-story ending |
 | Versioned IndexedDB local saves | VERIFIED for schema-2 current state | Schema-1 migration, game-0.2.0 schema-2 compatibility, reload, corruption recovery, and deletion coverage |
-| Production bundle optimization | IN DEVELOPMENT | 1,914.69 kB JavaScript chunk and large-chunk warning remain open |
-| Images, sprite sheets, tilesets, Tiled maps, audio | NOT STARTED | Runtime graybox vector art and system fonts only |
+| Production bundle optimization | VERIFIED for current lazy/vendor-split increment | Initial app 76.12 kB, React vendor 217.86 kB, lazy runtime 75.02 kB, Phaser vendor 1,548.26 kB; no build warning; total/device budgets remain open |
+| Concept references and Havenwood far-background pilot | IN DEVELOPMENT / VERIFIED for scoped browser V1 | Three selected references have documented defects; separate 960×540 / 28,984-byte WebP renders with fallback and full Canvas coverage; licences unverified |
+| Eira reference and dialogue-portrait pilot | IN DEVELOPMENT / VERIFIED for scoped browser V2 dialogue use only; assistant-proposed, not final art/licence approved | 232×284 / 12,230-byte React WebP loads on dialogue, decodes at exact dimensions, and restores initial E on error; high-zoom artefacts/licence open. Derived world sprite rejected and removed |
+| Sprite sheets, tilesets, Tiled maps, remaining production UI packages, Veyra effect files, audio | NOT STARTED | Runtime graybox vector art/effects and system-font React UI remain; one portrait is not a UI kit; no production animation/map/audio set |
 | Later regions, full main story, endgame, NG+ | NOT STARTED / BLOCKED as documented | Frostfall, Solaris, Skyreach, The Hollow, full-story ending, mastery/endgame, and NG+ are absent |
 
 ## 2. Twenty-nine expansion features
@@ -98,18 +100,19 @@ Every feature retains its full design brief and acceptance anchor. Foundational 
 | `TECHNICAL_ARCHITECTURE.md` | IN DEVELOPMENT | Documents current runtime and remaining proposed boundaries |
 | `DEVELOPMENT_ROADMAP.md` | IN DEVELOPMENT | Historical base audit distinguished from current increments |
 | `AI_TESTING_PROTOCOL.md` | IN DEVELOPMENT | Executed coverage plus full-feature acceptance plan |
-| `TESTING_REPORT.md` | VERIFIED for recorded scope | 42 unit + 16 Canvas E2E + 1 WebGL smoke tests pass |
-| `docs/ART_BIBLE.md` | IN DEVELOPMENT | Proposed direction; graybox is not final art |
-| `docs/WORLD_MAP.md` | IN DEVELOPMENT | Design specification plus current graybox boundary |
+| `TESTING_REPORT.md` | VERIFIED for recorded scope | 44 unit + 19 Canvas E2E + 1 WebGL smoke tests pass; final production profile recorded |
+| `docs/ART_BIBLE.md` | IN DEVELOPMENT | Proposed direction; selected references and scoped background/portrait pilots are not final art |
+| `docs/WORLD_MAP.md` | IN DEVELOPMENT | Design specification, labelled concept reference requiring clean revision, and current graybox boundary |
 | `docs/REGION_MAPS.md` | IN DEVELOPMENT | Verdant graybox route exists; later regional specifications remain unimplemented |
-| `docs/ASSET_PRODUCTION_CHECKLIST.md` | PLANNED | No production asset batch produced |
+| `docs/ASSET_PRODUCTION_CHECKLIST.md` | IN DEVELOPMENT | Visual Anchor selections inspected; scoped background/portrait pilots; remaining batches incomplete |
+| `docs/REPOSITORY_AUDIT.md` / `docs/VISUAL_PRODUCTION_PLAN.md` / `docs/PERFORMANCE_PLAN.md` / `docs/ASSET_MANIFEST.md` | IN DEVELOPMENT | Current audit, production priorities, performance evidence, and exact asset/QC status |
 | Later canon/database volumes | NOT STARTED | Must precede corresponding large content production |
 
 ## 5. Current section boundary
 
-- **Implemented and scenario-tested:** A0 foundation; schema-2 local persistence; creator/appearance; six graybox maps; current NPC/dialogue/quest/journal/relationship routes; two normal encounters; Verdant Pulse and tutorial; ability gates; Roots puzzle/checkpoints; three-phase Thornwarden; first-chapter ending and post-chapter persistence.
+- **Implemented and scenario-tested:** A0 foundation; schema-2 local persistence; creator/appearance; six graybox maps; current NPC/dialogue/quest/journal/relationship routes; two normal encounters; Verdant Pulse and tutorial; ability gates; Roots puzzle/checkpoints; three-phase Thornwarden; first-chapter ending and post-chapter persistence; lazy runtime/vendor chunks; scoped Havenwood background/Eira portrait fallbacks; mobile HUD/roster/trial/notification non-overlap. The rejected Eira world sprite is excluded.
 - **Not marked complete:** B1, B2, B3, the overall B4 milestone, every full expansion feature, the full main story, and the full game. The current B4 gameplay route is verified only for its documented graybox scope.
-- **Next major dependency:** remaining B3 cinematic/presentation work and B5 living-world foundation (weather, reusable events, deeper secrets/reactions), followed by stable later-region production. Full-story content must exist before a full-game playtest or endgame/NG+ acceptance can occur.
-- **Unresolved:** Final art/audio production, additional Signature/Vow/Domain canon, full content schemas/migrations, device matrix, performance budget, later regions, full-story ending, endgame rules, and New Game Plus.
-- **Verification:** 42 unit tests in 14 files, 16 Canvas browser scenarios, and 1 WebGL smoke scenario pass. See `TESTING_REPORT.md` for limits and the open bundle warning.
+- **Next major dependency:** review/revise Eira portrait artefacts/licences and produce remaining NPC portraits one at a time; correct/approve the clean map/16:9 Havenwood references and modular rig; profile combat/boss/device scenarios; and continue remaining B3 cinematic/presentation and B5 living-world work before stable later-region production. Full-story content must exist before a full-game playtest or endgame/NG+ acceptance can occur.
+- **Unresolved:** Full art/audio production, additional Signature/Vow/Domain canon, full content schemas/migrations, device matrix, total JavaScript/runtime budgets, later regions, full-story ending, endgame rules, and New Game Plus.
+- **Verification:** 44 unit tests in 15 files, 19 Canvas browser scenarios, and 1 WebGL smoke scenario pass. Strict typecheck/build pass with no large-chunk warning. See `TESTING_REPORT.md` for final chunks, profile, and limits.
 - **Full-game playtest:** NOT POSSIBLE yet. The complete current chapter was played continuously through its real ending; the absent later regions/full story cannot be played or counted as accepted.

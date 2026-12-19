@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { expectMobileStatusAboveCanvas } from './layout';
 
 async function moveTo(page: Page, targetX: number, direction: 'left' | 'right' = 'right'): Promise<void> {
   const key = direction === 'right' ? 'ArrowRight' : 'ArrowLeft';
@@ -302,6 +303,12 @@ test('continuous full current-chapter playthrough reaches a real ending', async 
   await interact(page, 'mechanism:shrine-intro');
   await finishDialogue(page);
   await expect(page.getByTestId('trial-progress')).toHaveAttribute('data-completed', '0');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(180);
+  await expectMobileStatusAboveCanvas(page);
+  await page.screenshot({ path: 'test-results/playthrough/detail-mobile-trial-390x844.png', fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(180);
   await moveTo(page, 600);
   await page.keyboard.press('Space');
   await expect(page.getByTestId('trial-progress')).toHaveAttribute('data-completed', '1');
@@ -321,7 +328,8 @@ test('continuous full current-chapter playthrough reaches a real ending', async 
   await moveTo(page, 1700);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByTestId('touch-ability')).toBeVisible();
-  await page.screenshot({ path: 'test-results/playthrough/detail-mobile-pulse-390x844.png' });
+  await expectMobileStatusAboveCanvas(page);
+  await page.screenshot({ path: 'test-results/playthrough/detail-mobile-pulse-390x844.png', fullPage: true });
   await tapTouchControl(page, 'touch-ability');
   await expect(page.getByTestId('game-session-message')).toContainText('road to Forgotten Roots');
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -391,6 +399,12 @@ test('continuous full current-chapter playthrough reaches a real ending', async 
   await finishDialogue(page);
   const boss = page.getByTestId('enemy-thornwarden');
   await expect(boss).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(180);
+  await expectMobileStatusAboveCanvas(page);
+  await page.screenshot({ path: 'test-results/playthrough/detail-mobile-thornwarden-390x844.png', fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.waitForTimeout(180);
   // A real boss knockout verifies arena checkpoint recovery and transient boss reset.
   await expect(page.getByTestId('game-session-message')).toContainText('recorded sanctuary', { timeout: 45_000 });
   await expect(page.getByTestId('player-health')).toHaveText('115/115');

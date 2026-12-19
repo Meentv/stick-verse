@@ -19,6 +19,7 @@ import { awakenSignature, hasVeyraPulse, regenerateVeyra, spendVeyraPulse, VEYRA
 import type { GameSession } from '../state/GameSession';
 import type { GameState } from '../state/GameState';
 import { buildEnvironment } from '../world/EnvironmentFactory';
+import { HAVENWOOD_RUNTIME_ASSETS } from '../world/AssetCatalog';
 import { findNearestInteraction } from '../world/InteractionSystem';
 import type { InteractionTarget } from '../world/InteractionSystem';
 
@@ -61,6 +62,14 @@ export class AdventureScene extends Phaser.Scene {
     private readonly session: GameSession,
   ) {
     super('Adventure');
+  }
+
+  preload(): void {
+    const mapId = this.session.getSnapshot().state?.player.location.mapId;
+    if (mapId !== 'havenwood') return;
+    for (const asset of HAVENWOOD_RUNTIME_ASSETS) {
+      if (!this.textures.exists(asset.key)) this.load.image(asset.key, asset.url);
+    }
   }
 
   create(): void {

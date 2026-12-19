@@ -1,0 +1,26 @@
+.menu-actions, .topbar-actions, .save-row-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.menu-actions { justify-content: center; margin-bottom: 24px; }
+.save-panel { margin-top: 10px; padding-top: 20px; border-top: 1px solid rgb(231 216 181 / 18%); text-align: left; }
+.save-panel-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.save-panel-heading h3 { margin: 0; font-family: Georgia, serif; font-size: 1.05rem; }
+.save-panel-heading span { color: #9ba9a3; font-size: 0.68rem; }
+.empty-save { color: #9ba9a3; font-size: 0.82rem; line-height: 1.5; }
+.save-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.save-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; border: 1px solid #294240; background: rgb(23 43 42 / 70%); }
+.save-list li > div:first-child { display: grid; gap: 4px; min-width: 0; }
+.save-list strong { color: #e7d8b5; font-size: 0.9rem; }
+.save-list span, .save-list small { color: #9ba9a3; font-size: 0.68rem; line-height: 1.4; overflow-wrap: anywhere; }
+.save-list small { color: #d89b4a; }
+.save-list .button { min-height: 36px; padding: 7px 10px; font-size: 0.72rem; }
+.button-danger { color: #ffb4a8; border-color: #9b5f5f; background: transparent; }
+.button-danger:hover { background: #4b2d2d; }
+.button:disabled { opacity: 0.45; cursor: not-allowed; }
+.session-message { min-height: 1.4em; margin: 16px 0 0; color: #78c6c2; font-size: 0.78rem; line-height: 1.5; text-align: center; }
+.game-session-message { min-height: 20px; margin: 0; padding: 0 12px 8px; color: #78c6c2; font-size: 0.75rem; text-align: center; }
+
+@media (max-width: 620px) {
+  .save-list li { align-items: stretch; flex-direction: column; }
+  .save-row-actions { justify-content: flex-end; }
+  .save-panel-heading { align-items: flex-start; flex-direction: column; }
+  .topbar-actions { gap: 6px; }
+}

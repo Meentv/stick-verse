@@ -1,9 +1,5 @@
 node_modules/
-.venv/
 dist/
 .vite/
-.cache/
-playwright-report/
-test-results/
 *.log
 .DS_Store

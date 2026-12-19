@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import type { MapDefinition } from './MapTypes';
+import { HAVENWOOD_FAR_ASSET } from './AssetCatalog';
 
 function seeded(seed: number): () => number {
   let value = seed >>> 0;
@@ -30,6 +31,16 @@ function background(scene: Phaser.Scene, map: MapDefinition, reducedMotion: bool
   const far = scene.add.graphics().setScrollFactor(0.15).setDepth(-20);
   const middle = scene.add.graphics().setScrollFactor(0.45).setDepth(-10);
   const near = scene.add.graphics().setDepth(-2);
+  const useHavenwoodFar = map.ambient === 'havenwood' && scene.textures.exists(HAVENWOOD_FAR_ASSET.key);
+  if (useHavenwoodFar) {
+    // The runtime export matches the logical viewport. Keep it camera-fixed behind
+    // the existing scrolling village layer; the vector far layer remains fallback.
+    scene.add.image(HAVENWOOD_FAR_ASSET.width / 2, HAVENWOOD_FAR_ASSET.height / 2, HAVENWOOD_FAR_ASSET.key)
+      .setDisplaySize(HAVENWOOD_FAR_ASSET.width, HAVENWOOD_FAR_ASSET.height)
+      .setScrollFactor(0)
+      .setDepth(-30);
+    far.setVisible(false);
+  }
 
   if (map.ambient === 'havenwood') {
     far.fillStyle(0x83b8d8, 1).fillRect(-200, -100, map.width + 600, 340);

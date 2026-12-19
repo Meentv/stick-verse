@@ -1,100 +1,137 @@
 # TESTING REPORT
 
-**Project state:** IN DEVELOPMENT — verified graybox first-chapter gameplay route; full game acceptance incomplete  
+**Project state:** IN DEVELOPMENT — verified graybox first-chapter gameplay plus scoped loading, background, portrait, and mobile increments; full game and production asset set incomplete  
 **Latest update:** 2026-12-18  
 **Game / save schema:** 0.3.0 / 2  
-**Branch:** `arena/635d2597-stick-verse`
+**Branch:** `arena/635d2597-stick-verse`  
+**Local HEAD:** `c8c552f534b70ea49e8fa60a6ba0483b3d4e1924`; the production-upgrade edits in this report are working-tree changes, not a new commit  
+**Remote note:** earlier fresh GitHub inspection recorded PR #1 merged by `Meentv` at `90d274b` and the repository public. No assistant merge or visibility change was performed in this phase.
 
-## 1. Latest verification
+## 1. Final verification — current working tree
 
-| Check | Actual result | Status |
+All five required commands were rerun after the lazy-runtime, vendor-splitting, Havenwood background, Eira portrait, mobile-layout, and regression-test edits.
+
+| Check | Actual final result | Status |
 |---|---|---|
 | Strict typecheck | `npm run typecheck` / `tsc --noEmit` completed without errors | PASS |
-| Unit tests | `npm test`: **14 files, 42 tests passed in 2.12 seconds** | PASS |
-| Canvas browser suite | `npm run test:e2e`: **16/16 passed in 7.0 minutes** using one worker | PASS |
-| Continuous chapter playthrough | Unified creator-to-ending route passed within the suite in **2.4 minutes**; an earlier strengthened run passed in **2.5 minutes** | PASS |
-| Dedicated chapter route | Included in the 16/16 suite; passed in **1.2 minutes** | PASS |
-| WebGL smoke | `npm run test:e2e:webgl`: **1/1 passed in 7.5 seconds**; renderer reported WebGL | PASS |
-| Production build | `npm run build`: strict typecheck plus Vite build passed; **60 modules transformed** | PASS — chunk warning remains |
-| Final JavaScript bundle | **1,914.69 kB**, gzip **523.60 kB** | OPEN performance warning |
-| Final CSS bundle | **20.33 kB**, gzip **5.15 kB** | PASS |
+| Unit tests | `npm test`: **15 files, 44 tests passed in 2.15 seconds** | PASS |
+| Canvas browser suite | `npm run test:e2e`: **19/19 passed in 7.2 minutes**, one worker | PASS |
+| Continuous unified chapter | Included in the 19/19 suite; real creator-to-ending route passed in **2.5 minutes** | PASS |
+| Dedicated chapter route | Included in the suite; passed in **1.2 minutes** | PASS |
+| WebGL smoke | `npm run test:e2e:webgl`: **1/1 passed**; test **7.6 seconds**, command **9.8 seconds**; renderer reported WebGL | PASS — smoke only |
+| Production build | `npm run build`: strict typecheck and Vite **8.4.4** build passed; **62 modules in 733 ms** | PASS — no large-chunk warning |
+| CSS | `index-Cy8HzsxN.css`: **20.51 kB**, gzip **5.16 kB** | PASS |
 
-Browser coverage uses Playwright 1.66.1 with npm-bundled Chromium 158. Desktop scenarios use 1280 × 800; touch scenarios use 390 × 844 with real CDP touch events. Gameplay routes use keyboard, pointer, or touch input and assert actual HUD/dialogue/quest/save outcomes. The deterministic physics suite uses Canvas because software WebGL timing in this sandbox is not a reliable physics benchmark.
+### Final JavaScript chunks
 
-## 2. Executed browser acceptance evidence
+| Chunk | Minified | Gzip | Loading role |
+|---|---:|---:|---|
+| `index-CIo1GDh_.js` | **76.12 kB** | **22.92 kB** | Initial application |
+| `react-vendor-B-6-s73U.js` | **217.86 kB** | **67.88 kB** | Initial React vendor |
+| `GameRuntime-4ObRNe97.js` | **75.02 kB** | **22.45 kB** | Lazy game runtime |
+| `phaser-vendor-eL7LpAS9.js` | **1,548.26 kB** | **412.65 kB** | Lazy Phaser vendor |
 
-| Scenario | Actual coverage | Result |
-|---|---|---|
-| Creator and Eira | Create a traveller, walk to Eira, accept dialogue/quests, save, exit, and reload | PASS |
-| Exploration and waystone | Real movement/interactions, objective catch-up, activated-waystone travel, session preservation | PASS |
-| Watchtower route | Collect two gears through input, operate the mechanism, verify quest/journal state and full reload | PASS |
-| Raised forest route | Jump onto raised platforms and collect the field note without a position bypass | PASS |
-| Mobile adventure | Touch movement, jumping, and interaction at 390 × 844 | PASS |
-| Three-note quest | Collect all three notes through platforming/input, turn in with Eira, verify one-time reward and reload | PASS |
-| Cast branches | Kael, Mira, and Orren branching dialogue, journal/relationship effects, pre-collected-item behavior, and persistence | PASS |
-| Orren trust progression | Unified real-input route reaches the trust-2 repeat branch, listens once, and enters the trust-3 dialogue; controller tests also cover the alternate introduction’s one-time-choice boundary | PASS |
-| Combat rewards | Signal gating, ! telegraph, held block, heavy/light damage, defeat, exact reward, reload, and reused-signal idempotence | PASS |
-| Dodge and pause | Real L-input dodge avoids a telegraphed hit; a 900 ms menu pause causes no damage and does not fast-forward the next hit | PASS |
-| Mobile combat | Real touch guard, heavy attack, and light attack defeat the creature; explicit movement/action controls remain usable | PASS |
-| Health and knockout | Player health survives save/reload, enemy HP resets transiently, knockout restores health at the entrance, and no defeat reward is granted | PASS |
-| Dedicated chapter route | Wrong seal order recovery, no extra Pulse charge on immediate retry, three Thornwarden phases, ending, saved completion, reload, and no boss respawn | PASS |
-| Unified current-chapter route | Character creator through all six maps, all three side quests, Orren trust branch, watchtower and Shrine trial, real Verdant Pulse tutorial, ordered Roots puzzle, optional cache, both normal/boss checkpoint knockouts, boss retry and all phases, Eira conclusion, ending panel, save/reload, post-chapter dialogue/travel, and no enemy respawns | PASS |
-| Mobile Pulse | Real 390 × 844 touch input spends Veyra, respects cooldown, damages a target, and shows unlocked Pulse without blocking controls | PASS |
-| Foundation prototype | Boot, real movement/jumping, collision, camera, and resizing in the separate prototype | PASS |
-| Prototype persistence | Save/reload and previous-known-good recovery | PASS |
-| Save deletion | Confirmed destructive deletion of the selected local slot | PASS |
+The historical pre-upgrade baseline was **60 modules / 1,914.69 kB JavaScript / 523.60 kB gzip**, with a large-chunk warning. The current build defers Phaser/runtime and separates cacheable vendors; it does **not** claim that total JavaScript or Phaser's own size disappeared. The Phaser vendor remains a performance-budget item even though it is below the configured 1600 kB warning threshold.
 
-The unified route starts from creator state and uses no teleport/state-mutation bypass. At the pre-Signature checkpoint it asserts **150 XP, 40 marks, all three established side quests complete, and Signature/Boss/Return each 0/1**. The chapter conclusion records **Level 5, 130/130 health, 68/68 Veyra, 435 XP, and 134 marks** in the inspected run. These values verify that run; they are not a universal balance target.
+Browser coverage uses Playwright 1.66.1 with npm-bundled Chromium 158. Desktop scenarios use 1280×800; touch scenarios use 390×844 with real CDP touch input. Gameplay routes use keyboard, pointer, or touch and assert actual HUD/dialogue/quest/save outcomes. Deterministic physics tests use Canvas; the separate WebGL command is a boot/renderer smoke test, not a full WebGL chapter playthrough.
 
-### Real checkpoint and retry assertions
+## 2. Integration and regression evidence
 
-- Roots sanctuary knockout: real root-skitter damage produces a grounded recovery around **x = 400–460**, Health **115/115**, Veyra **62/62**, and transient root-skitter HP reset to **42**. The return fight still grants exactly one skitter-fang and its normal one-time reward.
-- Arena sanctuary knockout: real Thornwarden damage produces recovery around **x = 320–380**, Health **115/115**, Veyra **62/62**, and boss HP **168 / phase 1** reset. The arena presence reports it is already awake; no story reward is duplicated. Re-entry then completes all three phases normally.
-- Knockout grants no combat reward. Enemy HP and boss phase are transient retry state; persistent player health, checkpoint spawn, story flags, and claimed rewards follow session/save rules.
+### Lazy runtime and production loading
 
-### Visual evidence
+- `GameCanvas` dynamically imports `GameRuntime`, cancellation-guards late completion, destroys constructed runtimes during cleanup, and exposes import failures through the existing error overlay.
+- A forced lazy-import failure displays **“Could not load the game runtime.”** and sets runtime status to `error` rather than leaving a silent canvas.
+- In the final production profile, the menu requested only `index-CIo1GDh_.js`, `react-vendor-B-6-s73U.js`, and CSS. Entering Havenwood subsequently requested `GameRuntime-4ObRNe97.js`, `phaser-vendor-eL7LpAS9.js`, and the Havenwood WebP.
+- Eira's portrait was **not requested before dialogue** and was requested after the real Eira interaction. It is a React dialogue asset, not part of the Phaser preload list.
 
-Playwright captures are ignored generated artifacts. During the passing unified run, the 390 × 844 Pulse capture and desktop Signature, ending, and post-reload captures were inspected. The ending explicitly says **“Chapter ending”**, **“first chapter, not the ending of Aetherion’s full story”**, and shows Verdant Pulse, Thornwarden disturbance ended, and Level 5 / 134 marks. The post-reload capture shows the restored forest, player resources, and waystone interaction.
+### V1 — Havenwood far-background pilot
 
-The inspected mobile combat capture shows Health **100/100**, Veyra **50/50**, enemy HP **48/48**, a named attack telegraph, readable Left/Right/Attack/Heavy/Dodge/Block/Jump controls, and a notification below the runtime. A later Pulse capture exposed a fixed prompt/notification overlap; the prompt was moved into normal layout and the connected suite rerun. The final inspected Pulse capture shows the prompt above the controls and the notification below them without overlap. Subsequent Playwright invocations clean `test-results`, so these are inspection records rather than retained deliverables.
+`public/assets/environments/verdant-reach/havenwood-far-runtime_v01.webp` is **960×540**, sRGB WebP without alpha, **28,984 bytes**. `AdventureScene.preload()` loads it and `EnvironmentFactory` draws it as a camera-fixed far layer behind the existing vector scenery. The separate source is **1376×768 RGB PNG**; the selected square Havenwood concept remains reference-only.
 
-## 3. Unit and content-validation evidence
+The normal browser scenario verifies HTTP 200, real movement, and visible rendering. Aborting the request retains the original vector far layer and a playable `ready` scene. No collision body, spawn, NPC schedule, quest, combat, camera-bound, or save-schema rule changed.
 
-- Combat/Veyra/boss: equipment-based light/heavy damage, dodge/block boundaries, health floors, exactly-once rewards, Pulse resource/cooldown/damage/regeneration rules, and deterministic Thornwarden phase transitions.
-- Content: map/exit/spawn/NPC/dialogue/quest references, enemy/map/mechanism/boss links, positive combat stats, item metadata, and positive reward counts.
-- Quests/dialogue: objective progress, early-item catch-up, completion rewards, relationship effects, duplicate-reward prevention, and conditional-choice visibility. Four controller regressions cover Eira’s all-filtered/visible-choice behavior and Orren’s trust-2 → trust-3 plus alternate-introduction one-time-choice boundaries.
-- State/session: schema-2 defaults and validation, schema-1 migration, invalid-mutation rejection, authoritative updates, Signature/awakening validation, and acceptance of an existing schema-2 save produced by game 0.2.0.
-- Saves/input/interactions: corrupt/missing data handling, recovery, action mapping, virtual input, and target selection.
+### V2 — Eira dialogue-portrait pilot
+
+`public/assets/characters/npc/eira-portrait-runtime_v01.webp` is **232×284 RGB WebP**, **12,230 bytes**. `DialoguePortrait` loads it only for Eira's dialogue and restores her initial if the image errors. The normal scenario verifies HTTP 200, decoded `naturalWidth = 232`, `naturalHeight = 284`, and the real dialogue. The forced-failure scenario aborts both the Havenwood and portrait requests, then verifies the vector background, portrait initial **E**, and successful Eira dialogue without page errors.
+
+Eira was assistant-proposed under general continuation authorization, not user-selected or final art/licence approved; this is a local experimental pilot, not release integration. The composited source is **928×1136 RGB PNG / 875,456 bytes**; the alpha processing source is **1024×1536 RGBA PNG / 2,714,306 bytes**. High-zoom inspection still shows minor segmentation/edge artefacts, so this is a scoped portrait pilot, not an approved final portrait or a sprite/animation asset. Generated-image licence and release permission remain **UNVERIFIED**.
+
+A derived 96×96 world-sprite experiment was **rejected and removed from the runtime**: actual desktop/mobile captures showed Eira too dark and thin beside the player. Its preload/entity wiring and public runtime sprite files were removed. The current world NPC remains the original readable vector graybox. This rejected experiment is not counted as an integrated asset.
+
+### Mobile layout
+
+The shared `tests/e2e/layout.ts` assertion requires every visible HUD, enemy/boss roster, trial panel, and notification to use normal flow (`relative` or `static`) and end at or above the canvas top. It runs in the visual scenario, real mobile combat, and the unified route's real Shrine trial, Thornwarden, and Pulse states. Desktop overlays are unchanged.
+
+The final production mobile sample measured viewport/scroll width **390/390**, canvas **374.4375×210.625 CSS px**, canvas top **214**, HUD bottom **207**, touch controls `display: flex`, and document height **844**. Status-rich combat/trial captures can produce a taller scrolling page; this is not claimed as a physical-device or safe-area certification.
+
+### Existing acceptance retained
+
+The final 19/19 suite includes creator/Eira quests, exploration and waystones, watchtower gears/mechanism, raised-platform note collection, mobile adventure, three-note turn-in, Kael/Mira/Orren branches, Orren trust progression, combat rewards, dodge/pause, mobile combat, health/knockout recovery, dedicated and unified chapter routes, foundation, persistence/recovery/deletion, and the three visual/loading scenarios.
+
+The unified route starts from creator state and uses no teleport/state-mutation bypass. It covers all six maps, side quests, the real Shrine actions, ordered Roots puzzle, optional cache, checkpoint knockouts, all Thornwarden phases, Eira's conclusion, ending save/reload, and post-chapter travel. The verified ending remains the **first-chapter ending only**.
+
+The 44 unit tests cover state validation/migration, saves, session updates, dialogue, quests, combat, Veyra, boss patterns, content references, input, bridge, interactions, and the new asset-catalog/file-header checks. The game-0.2.0 compatibility test still uses a **synthetic schema-2 envelope**, not a captured historical fixture.
+
+## 3. Final production performance profile
+
+A fresh Chromium **production-preview / Canvas** profile ran after the complete suite and included real creator, movement, Eira dialogue/portrait, journal, local save, and mobile layout. It is separate from the development baseline and is not a hardware WebGL, physical-mobile, long-session, or leak benchmark.
+
+| Measurement | Final result |
+|---|---|
+| Navigation wall time to `networkidle` | **550 ms** |
+| Navigation DOMContentLoaded / load | **49.8 ms / 49.9 ms** |
+| Long tasks reported | One **67 ms** task |
+| Four-second idle sample | **240 frame intervals**, average **16.666 ms**, p95 **16.80 ms**, max **16.80 ms**, none over 50 ms |
+| Five-second movement sample with CPU profile | **300 frame intervals**, average **16.666 ms**, p95 **16.70 ms**, max **16.80 ms**, none over 50 ms |
+| JS heap before / after short profile | **10,684,320 / 11,728,452 bytes**; delta **1,044,132 bytes** |
+| Page errors / failed requests | **0 / 0** |
+
+CPU sampling was predominantly `(idle)` and `(program)`; minification limits function-level attribution. The short heap delta is not a leak test or mobile memory budget. Different runs and development/production modes do not establish a causal rendering-speedup claim.
+
+For reference, the historical development Canvas baseline had navigation wall time **1,065 ms**, one **62 ms** long task, and approximately **16.64 ms** average idle/movement frames. Both sampled environments held approximately 60 fps in this sandbox; the measured upgrade is deferred/chunked loading, not universally better rendering.
+
+Exact machine-readable evidence and inspected captures were written to `test-results/final-production-profile.json`, `final-production-desktop.png`, `final-production-mobile.png`, and `final-production-eira-dialogue.png`. Playwright may clean `test-results` on later invocations.
 
 ## 4. Regressions fixed and retained
 
-- Removed duplicate player gravity; Arcade world gravity is the single owner.
-- Retained descending-only one-way platform collision and the corrected third-herb platform/takeoff route.
-- Retained target-aware interaction commands and explicit interaction-ID assertions.
-- Kept 80 ms HUD snapshots separate from 400 ms position persistence.
-- Retained scene cleanup and late-command guards across restart/reload.
-- Restored quest item metadata and the established watchtower notification after integration regressions.
-- Combat telegraph/cooldown/attack/dodge timers use active-frame delta, so opening a menu or dialogue cannot fast-forward them.
-- Notification containers do not intercept controls; only their dismiss buttons accept pointer input. Mobile notification and interaction prompts are in normal layout rather than overlapping fixed layers.
-- Arrow glyphs were replaced with explicit Left/Right touch labels after captured rendering showed the glyphs were unreliable; computed DOM styles alone were not accepted as visual proof.
-- Dialogue `advance()` filters conditionally visible choices before deciding whether Continue may advance/close. This fixes the post-reload all-choices-filtered defect without hiding a visible required choice.
-- Completed Shrine trial status clears after awakening, and chapter-completed Eira dialogue takes priority over unfinished-notes dialogue.
-- Orren’s repeat choice now checks its once-only effect flag as well as trust, preventing a visible choice whose effect is already claimed. Controller tests cover both introduction paths; the unified browser route exercises the real trust-3 conversation.
-- Enemy HP is transient; player HP, checkpoint spawns, defeat flags, boss story state, and claimed rewards use `GameSession` and schema-2 saves.
+- Arcade world gravity remains the single owner; duplicate player gravity is not restored.
+- Descending-only one-way collision and the corrected third-herb platform/takeoff route remain intact.
+- Target-aware interaction IDs, active-frame delta timers, modal pausing, and late-command/lifecycle guards remain intact.
+- HUD snapshots remain separate from slower position persistence; no state/teleport bypass was introduced.
+- Notification containers do not intercept controls; only dismiss buttons accept pointer input.
+- Small-screen HUD, rosters, trial instructions, prompts, and notifications no longer cover the canvas; explicit Left/Right touch labels remain.
+- Dialogue advancement filters conditionally visible choices; completed Shrine status clears after awakening; chapter-completed Eira dialogue retains priority.
+- Orren's repeat choice checks its once-only flag as well as trust.
+- Enemy HP remains transient; player HP, checkpoints, defeat flags, boss story state, and rewards use schema-2 `GameSession` saves.
+- Lazy-runtime errors, Havenwood vector fallback, and Eira portrait-initial fallback have explicit executed coverage.
 
-## 5. Known issues and unverified scope
+## 5. Visual asset QC and current boundary
 
-- The large Phaser chunk needs code splitting/loading optimization and real-device profiling; the warning threshold was not raised to hide it.
-- Software WebGL is slow in this sandbox. Hardware-accelerated browsers, physical mobile devices, frame rate, and long-session memory behavior remain unverified.
-- Browsers other than the bundled Chromium and a full accessibility/remapping/device matrix remain untested.
-- Current art, animation, and maps are runtime-drawn graybox content. Production sprites, tilemaps, animation sets, music, and audio are absent.
+Three user-selected Visual Anchor references remain reference-only:
+
+- **Aetherion map:** 1408×768 RGB PNG; baked-in labels prevent clean/localisable use and it is not playable data.
+- **Havenwood concept:** 2048×2048 RGB PNG; square rather than 16:9 and not a verified side-scrolling/collision composition.
+- **Neutral player:** 1408×768 RGB PNG; no alpha, modular layers, rig, origins, cells, or animation timing.
+
+An additional Eira concept and the scoped V1/V2 derivatives are recorded with exact paths, bytes, processing, limitations, and **UNVERIFIED** licence/permission status in `docs/ASSET_MANIFEST.md`. Concept selection or generation is not technical acceptance or a release licence.
+
+No production player/NPC/enemy/Thornwarden sprite sheets, animation sets, tilesets, Tiled exports, production UI icon/font package, Veyra effect files, or audio files exist. One Eira dialogue portrait and one Havenwood background do not constitute a complete production UI/environment/character set. Runtime-drawn graybox actors/effects and React/system-font UI remain in use.
+
+## 6. Known issues and unverified scope
+
+- Phaser vendor JavaScript remains **1,548.26 kB / 412.65 kB gzip**; total download/parse cost and target-device budgets remain open.
+- Hardware-accelerated browsers, physical mobile devices, other browsers, long-session memory, and full WebGL gameplay remain unverified.
+- The final profile covers Havenwood Canvas only; forest combat, Shrine effects, Roots, Thornwarden, repeated transitions, and production texture memory need comparable profiles.
+- Whole-state `structuredClone`/validation, Graphics redraws, and React snapshot costs remain optimisation candidates until measured in larger scenes.
+- Eira portrait edge/segmentation artefacts and all generated-image licences require review. The clean world map, 16:9 Havenwood composition, modular player rig, animation timing/origins/footprints, tileset references, and production UI/audio remain incomplete.
 - Additional Signatures/awakening stages, Vows/Domains, advanced combinations, consumables, equipment combinations, mastery/rematches, dynamic weather/events, later regions, companions, rivals, Crownless Hunt, Uncrowned, full-story ending, endgame, and New Game Plus are not implemented.
-- The verified ending is the **current first-chapter ending only**. B1/B2/B3/B4 remain unmarked as complete milestones, and none of the 29 full expansion features is accepted complete.
-- The current route has one tested successful playthrough pattern and deliberate checkpoint retries. Full balance, alternate puzzle solutions, extensive replay permutations, and exhaustive dialogue combinations remain unverified.
-- Saves are local IndexedDB saves, not cloud saves. Future content still needs explicit migrations and fixtures.
+- B1/B2/B3/B4 and the 29 full expansion features are not marked complete by these increments. Full balance, alternate solutions, replay permutations, and exhaustive dialogue combinations remain unverified.
+- Saves are local IndexedDB saves, not cloud saves. Future content/settings need explicit migrations and real historical fixtures.
 
-## 6. Next evidence required
+## 7. Next evidence required
 
-Next complete the remaining B3 presentation/cinematic acceptance and B5 living-world foundations—weather, reusable events, deeper secrets/reactions, and production-readiness review—while hardening the verified chapter route. Then stabilize reusable expansion systems before producing later regions and the remaining main story.
-
-A full-game playtest remains **not possible** while later regions and the full-story ending are absent. Current passes must not be relabelled as B1/B2/B3/B4 milestone completion, full expansion acceptance, full-story completion, endgame verification, or full-game completion.
+1. Review/revise the Eira portrait artefacts and licence record; produce remaining NPC portraits one at a time, and correct the clean map/16:9 Havenwood references.
+2. Approve the modular rig/compatibility matrix before world-sprite or animation production; require exact cells, alpha, origins, timing, and collision-footprint checks.
+3. Profile combat/boss scenes, repeated transitions, state updates, texture memory, hardware WebGL, and representative physical mobile devices.
+4. Implement real audio and production UI only with working assets, licences, controls, and error paths.
+5. Preserve the current chapter route and rerun all five commands after every subsequent integration; never relabel first-chapter/graybox scope as full-game acceptance.

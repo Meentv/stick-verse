@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { GameBridge } from '../game/core/GameBridge';
 import type { MenuPanel } from '../game/core/RuntimeTypes';
 import { MAP_CATALOG } from '../game/data/maps';
@@ -7,6 +7,7 @@ import { NPC_CATALOG } from '../game/data/npcs';
 import { itemDisplayName } from '../game/data/items';
 import type { GameSession } from '../game/state/GameSession';
 import { signatureDisplayName } from '../game/veyra/VeyraSystem';
+import { EIRA_PORTRAIT_ASSET } from '../game/world/AssetCatalog';
 
 interface AdventureUIProps {
   bridge: GameBridge;
@@ -19,6 +20,22 @@ const MAP_POSITIONS: Record<string, { x: number; y: number }> = {
   havenwood: { x: 110, y: 170 }, 'whispering-forest': { x: 330, y: 110 }, 'old-watchtower': { x: 570, y: 170 },
   'first-resonance-shrine': { x: 440, y: 35 }, 'forgotten-roots': { x: 440, y: 245 }, 'thornwarden-arena': { x: 680, y: 245 },
 };
+
+function DialoguePortrait({ portrait, speaker }: { portrait: string; speaker: string }) {
+  const [failed, setFailed] = useState(false);
+  const showImage = portrait === 'eira' && !failed;
+  return <div className="dialogue-portrait" data-npc={portrait} aria-hidden="true">
+    {showImage ? <img
+      data-asset-key={EIRA_PORTRAIT_ASSET.key}
+      src={EIRA_PORTRAIT_ASSET.url}
+      width={EIRA_PORTRAIT_ASSET.width}
+      height={EIRA_PORTRAIT_ASSET.height}
+      alt=""
+      draggable={false}
+      onError={() => setFailed(true)}
+    /> : speaker.slice(0, 1)}
+  </div>;
+}
 
 export function AdventureHud({ bridge, session }: Pick<AdventureUIProps, 'bridge' | 'session'>) {
   const runtime = useSyncExternalStore(bridge.subscribe, bridge.getSnapshot);
@@ -76,7 +93,7 @@ export function AdventureOverlays({ bridge, session, onSave, onExit }: Adventure
     <>
       {runtime.dialogue && <div className="modal-backdrop dialogue-backdrop">
         <div className="dialogue-panel" role="dialog" aria-modal="true" aria-labelledby="dialogue-speaker" tabIndex={-1} ref={dialogueRef} data-testid="dialogue-panel">
-          <div className="dialogue-portrait" data-npc={runtime.dialogue.portrait} aria-hidden="true">{runtime.dialogue.speaker.slice(0, 1)}</div>
+          <DialoguePortrait key={runtime.dialogue.portrait} portrait={runtime.dialogue.portrait} speaker={runtime.dialogue.speaker} />
           <div className="dialogue-content">
             <div className="dialogue-heading"><div><h2 id="dialogue-speaker">{runtime.dialogue.speaker}</h2><span>{runtime.dialogue.role}</span></div><button className="dialogue-close" aria-label="Close dialogue" onClick={() => bridge.send({ type: 'dialogue-close' })}>×</button></div>
             <p className="dialogue-text">{runtime.dialogue.text}</p>

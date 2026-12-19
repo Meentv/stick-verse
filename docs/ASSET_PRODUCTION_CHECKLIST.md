@@ -1,24 +1,24 @@
 # ASSET PRODUCTION CHECKLIST AND FIRST BATCH PROPOSAL
 
-**Status:** PLANNED — no images or audio have been generated  
+**Status:** IN DEVELOPMENT — selected references plus Havenwood background (V1) and Eira dialogue-portrait (V2) pilots with scoped Chromium browser verification exist; the production set and audio remain incomplete  
 **Date:** 2026-12-18
 
 ## 1. Existing asset inventory
 
-| Category | Count at audit | Notes |
+| Category | Count at this audit | Notes |
 |---|---:|---|
-| Concept illustrations | 0 | None |
-| Character portraits/sprites | 0 | None |
+| Concept/reference illustrations | 5 | World map, Havenwood village, neutral player, additional Eira concept, and Havenwood far-layer source; see `ASSET_MANIFEST.md` for limitations |
+| Character portraits/sprites | 1 runtime portrait + 2 processing sources; **0 runtime sprites** | Eira dialogue-portrait V2 has alpha/composited sources and a 232×284 WebP; her original concept is counted above. The derived world-sprite experiment failed readability QC and is not shipped |
 | Animation sheets | 0 | None |
-| Environment backgrounds | 0 | None |
+| Environment backgrounds | 1 runtime + 1 source | `havenwood-far-runtime_v01.webp` is 960×540 / 28,984 bytes and has scoped Chromium browser verification; source PNG is 1376×768 |
 | Tilesets | 0 | None |
 | Tiled map exports | 0 | Runtime-graybox map data exists separately; no Tiled production exports |
-| UI assets/icons/fonts | 0 | None |
-| Veyra effects | 0 | None |
-| Music/ambience/SFX | 0 | None |
-| Licence/manifest records | 0 | This checklist establishes the required process |
+| UI assets/icons/fonts | 0 kits; 1 portrait counted above | Functional React/system-font UI exists; one scoped Eira portrait does not complete a production UI kit |
+| Veyra effects | 0 | Runtime Graphics effects only |
+| Music/ambience/SFX | 0 | None; audio is explicitly not implemented |
+| Licence/manifest records | 1 manifest | `ASSET_MANIFEST.md` exists; generated-image licence/release permission is UNVERIFIED |
 
-No imported production visual style can be inferred from executable assets. Runtime-drawn graybox shapes and functional React UI exist, but they are not final art. `ART_BIBLE.md` is a proposal awaiting approval.
+Runtime-drawn graybox shapes and functional React UI remain the baseline, not final art. The selected concepts have documented clean-map, aspect-ratio, and modular-rig limitations. `ART_BIBLE.md` remains a proposal; concept selection is not blanket approval or technical acceptance.
 
 ## 2. Delivery order and status
 
@@ -26,16 +26,18 @@ No imported production visual style can be inferred from executable assets. Runt
 |---|---|---|---|
 | 1 | Art direction, palette, typography rules, proportions, environment/VFX rules | IN DEVELOPMENT | Approval of `ART_BIBLE.md` |
 | 2 | Main world map and five regional map specifications | IN DEVELOPMENT | Approve `WORLD_MAP.md` and `REGION_MAPS.md` |
-| 3 | Verdant Reach/Havenwood/player/core cast/enemies/Thornwarden/tiles/dungeon/arena production assets | NOT STARTED | Stages 1–2 approval; playable graybox reference now exists |
-| 4 | Production HUD/menu/creator/inventory/journal/dialogue/map UI assets | NOT STARTED | Functional graybox interface flows and responsive targets exist; production asset design absent |
+| 3 | Verdant Reach/Havenwood/player/core cast/enemies/Thornwarden/tiles/dungeon/arena production assets | IN DEVELOPMENT — V1 background and V2 Eira portrait pilots only; remaining assets NOT STARTED | Stages 1–2 review; playable graybox reference and scoped imports exist; Eira world sprite rejected |
+| 4 | Production HUD/menu/creator/inventory/journal/dialogue/map UI assets | IN DEVELOPMENT — one Eira dialogue portrait only; remaining UI assets NOT STARTED | Functional graybox interface flows and responsive targets exist; no complete production UI kit |
 | 5 | Frostfall, Solaris, Skyreach and The Hollow | NOT STARTED | Stable first chapter and approved regional bibles |
 | 6 | Legendary NPCs, rivals, Uncrowned, Crownless Hunt and NG+ visuals | NOT STARTED | Approved post-game story/Veyra canon |
-| 7 | Production import, animation, maps, collision, scenes, UI, optimisation and licences | NOT STARTED | Production assets; running graybox is available for integration |
+| 7 | Production import, animation, maps, collision, scenes, UI, optimisation and licences | IN DEVELOPMENT — lazy/vendor splitting, background/portrait imports, fallbacks, and mobile pilots; full pipeline incomplete | Two scoped assets exist; rejected world sprite removed; remaining assets, licences, animation, maps, and device budgets unresolved |
 
-## 3. FIRST PRODUCTION BATCH — APPROVAL REQUESTED
+## 3. FIRST PRODUCTION BATCH — SELECTIONS AND QC RECORDED
 
 **Batch name:** Aetherion Visual Anchor  
 **Purpose:** Test whether the proposed art direction can produce a coherent world, place, and modular character reference before commissioning a large collection.
+
+**Selection result (2026-12-18):** the user selected world-map option 2, Havenwood option 1, and neutral-player option 2. The actual files are linked in `ASSET_MANIFEST.md`. Inspection found baked-in map labels, a square Havenwood image, and no transparent/modular player runtime layers; therefore the batch is **not accepted as complete**. These selections are visual direction feedback only. A separate 960×540 Havenwood far-background WebP (V1) and 232×284 Eira dialogue-portrait WebP (V2) were subsequently produced and integrated with scoped Chromium browser verification; they do not cure the original concept defects. An additional Eira concept has baked checkerboard/no alpha; its derived world sprite failed actual readability QC and was removed, while the narrower dialogue-portrait pilot passed its scoped checks with minor high-zoom artefacts and unverified licence.
 
 ### Proposed standalone outputs
 
@@ -90,7 +92,7 @@ These are three distinct images, not a grid or collage. If generated with an ima
 
 ### Batch 3 — Character reference and animation planning
 
-- Eira, Kael, Mira and Orren approved reference images.
+- Eira scoped dialogue-portrait V2 exists with documented artefacts/licence limits; revise it and produce Kael, Mira and Orren references/portraits one at a time. No world sprite is approved by the portrait pilot.
 - Player modular compatibility matrix and visible-option checklist.
 - Separate front/side/back/three-quarter references as required; no unrelated characters combined into one generated sheet.
 - Expression and pose references followed by manually/technically cleaned runtime sprites.
@@ -125,7 +127,7 @@ public/assets/
     characters/
   characters/
     player/
-    npcs/
+    npc/
     enemies/
     bosses/
   animations/
@@ -259,7 +261,7 @@ This planning shape must be adapted to the actual Tiled export and Phaser loader
 
 ## 8. Image-generation and inspection rules
 
-- Generate only after art-bible approval and one category/batch at a time.
+- Generate only after art-bible approval and one category/batch at a time. **Recorded exception:** the assistant-proposed Eira experiment proceeded under general continuation authorization, not user selection or final art-bible/licence approval; it remains a local scoped pilot and must not be released or treated as approved final art.
 - Use approved recurring references for later character consistency.
 - Do not combine unrelated characters into one sprite sheet or request a montage/grid.
 - Keep sprite cells uniform and backgrounds transparent where appropriate; inspect the actual exported file.
@@ -270,7 +272,7 @@ This planning shape must be adapted to the actual Tiled export and Phaser loader
 
 ## 9. Current boundary
 
-- **Completed:** Asset audit, production order, manifest rules and first-batch proposal.
-- **Next:** User approves/revises the art bible, map layout, and three-image Visual Anchor batch.
-- **Unresolved:** Final dimensions/scale, fonts/licences, geographical layout, character seeds and mobile budgets.
+- **Completed for scoped increments:** Asset audit, production order, manifest rules; three Visual Anchor selections and an additional Eira reference inspected; V1 Havenwood background and V2 Eira dialogue portrait integrated with fallbacks. Final required suite: **44/44 units, 19/19 Canvas, 1/1 WebGL smoke, strict typecheck, and build**. The derived Eira world sprite failed readability QC and was removed.
+- **Next:** Review/revise Eira portrait artefacts/licence and produce remaining NPC portraits one at a time; revise the clean map and 16:9 Havenwood composition; approve the modular rig and remaining art direction before sprite/animation batches; profile combat/boss scenes, hardware WebGL, physical mobile devices, and long-session memory.
+- **Unresolved:** Final dimensions/scale, fonts/licences, geographical layout, character seeds, segmentation cleanup, and mobile budgets.
 - **Dependencies:** Art approval → concept batch → inspection/manifest → technical production specs → cleaned assets → in-game verification.

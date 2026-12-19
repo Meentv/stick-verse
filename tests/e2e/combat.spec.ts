@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { expectMobileStatusAboveCanvas } from './layout';
 
 async function moveTo(page: Page, targetX: number, direction: 'left' | 'right' = 'right'): Promise<void> {
   const key = direction === 'right' ? 'ArrowRight' : 'ArrowLeft';
@@ -140,10 +141,13 @@ test.describe('mobile combat controls', () => {
     page.on('pageerror', (error) => errors.push(error.message));
     await startForestEncounter(page);
     const enemy = page.getByTestId('enemy-moss-skitter');
+    await expect(enemy).toBeVisible();
+    await expectMobileStatusAboveCanvas(page);
     await moveTo(page, 1400);
     await expect(page.getByTestId('touch-dodge')).toBeVisible();
     await expect(enemy).toHaveAttribute('data-state', 'telegraph', { timeout: 8000 });
-    await page.screenshot({ path: 'test-results/mobile-combat-390x844.png' });
+    await expectMobileStatusAboveCanvas(page);
+    await page.screenshot({ path: 'test-results/mobile-combat-390x844.png', fullPage: true });
 
     const block = await page.getByTestId('touch-block').boundingBox();
     if (!block) throw new Error('Block control has no layout box.');

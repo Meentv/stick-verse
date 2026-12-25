@@ -1,76 +1,69 @@
-# PERFORMANCE IMPROVEMENT PLAN
+# PERFORMANCE PLAN AND CURRENT DIAGNOSTICS
 
 **Date:** 2026-12-18  
-**Baseline:** game 0.3.0 / save schema 2 / local HEAD `c8c552f`  
-**Status:** IN DEVELOPMENT — P1/P2 and the scoped V1/V2/mobile increments pass the final required suite; device, full-WebGL, long-session, and production-wide profiling remain open
+**Runtime:** default `/` — Babylon.js 9.40.0 / Havok 1.3.14  
+**Status:** IN DEVELOPMENT — short SwiftShader samples only; no hardware/device or release-budget certification
 
-## 1. Baseline evidence
+## Latest executed samples
 
-- Production build: **60 modules**, JavaScript **1,914.69 kB** (**523.60 kB gzip**), CSS **20.33 kB** (**5.15 kB gzip**). Vite reports a chunk over the configured 1600 kB warning limit; the limit must not be raised to conceal it.
-- Fresh tests: strict typecheck PASS; **42/42 unit tests**; **16/16 Canvas E2E**; **1/1 WebGL smoke**; build PASS with warning.
-- Development Chromium/Canvas Havenwood profile: navigation to network idle **1,065 ms**, one **62 ms** long task; idle/movement samples averaged **16.64 ms/frame**, p95 **16.70 ms**, max **16.80 ms**, with no sampled frame over 50 ms. A five-second movement CPU profile averaged **16.59 ms/frame**.
-- The profile included Canvas graphics and React development runtime work. Short heap samples were approximately **11.53 MB → 12.11 MB**; this is not a leak or device-memory certification.
-- Mobile capture at 390×844 had no horizontal overflow, but the canvas was only about **374×211 CSS px** and the HUD/controls occupied substantial vertical space.
+Final verification passed strict typecheck, **30/30 unit tests in 6 files**, **7/7 default-route browser scenarios in 3.0 minutes**, and a **626-module** production build. Performance was sampled separately to avoid contention with the browser suite.
 
-These are baseline observations, not proof that Phaser or scene construction is the largest runtime bottleneck in every map.
+Both current reports use npm-bundled Chromium 158.0.8127.0, WebGL 2, SwiftShader software rendering, a five-second warm-up, and five-second idle/moving samples at 1280×800 desktop and 390×844 touch mobile.
 
-### Implemented increment evidence (final required suite passed)
+| Mode | Desktop idle / moving | Mobile idle / moving | Mesh count | Page errors |
+|---|---:|---:|---:|---:|
+| Vite development | 12.347 / 16.287 fps | 18.691 / 17.649 fps | 216 | 0 / 0 |
+| Vite production preview | 14.225 / 16.362 fps | 19.431 / 20.961 fps | 216 | 0 / 0 |
 
-- **P1:** `GameCanvas` now dynamically imports `GameRuntime`, guards late completion with cancellation, destroys constructed runtimes on cleanup, and exposes import failures through the existing error overlay. The first split build reduced the initial app chunk to **293.32 kB / 90.16 kB gzip** and separated a **1,622.99 kB / 434.79 kB gzip** runtime chunk.
-- **P2:** installed Vite 8/Rolldown `output.codeSplitting.groups` now separates Phaser and React vendors. The latest build has **no large-chunk warning**: initial app **76.12 kB / 22.92 kB gzip**, React vendor **217.86 kB / 67.88 kB gzip**, Phaser vendor **1,548.26 kB / 412.65 kB gzip**, and GameRuntime **75.02 kB / 22.45 kB gzip**. Total downloaded JavaScript is not claimed to be smaller; the improvement is deferred loading and cacheable boundaries.
-- **Production preview:** real creator → Havenwood → movement → Eira dialogue/portrait → journal → save flow passed with the split chunks; the Havenwood WebP and portrait returned HTTP 200, and no page errors or failed requests were recorded. Mobile layout had `scrollWidth = 390`, canvas top **214**, HUD bottom **207**.
-- **V1/V2/mobile:** the exact 960×540 / 28,984-byte background WebP renders behind the existing scene; the 232×284 / 12,230-byte Eira portrait loads only on dialogue and restores initial E on error. Forced asset failures retain vector/initial fallbacks. Small-screen HUD/roster/trial/notification panels flow above the canvas, with real combat/trial/boss assertions.
+Evidence:
 
-The final complete suite passes **44/44 units, 19/19 Canvas scenarios, 1/1 WebGL smoke, strict typecheck, and build**. A final production Canvas profile recorded navigation wall time **550 ms**, one **67 ms** long task, idle/movement averages **16.666 ms**, p95 **16.80/16.70 ms**, max **16.80 ms**, and no sampled frames over 50 ms. The menu requested only app/React chunks before Phaser/runtime/background loaded on game entry; the portrait was absent before dialogue and requested afterward. These results do not replace hardware WebGL/mobile profiling or long-session memory testing. See `TESTING_REPORT.md` for exact evidence.
+- `3D_PERFORMANCE_DYNAMIC_SCALING.json`
+- `3D_PERFORMANCE_PRODUCTION_PREVIEW.json`
+- Ignored captures under `.cache/stickverse/frames/3d-only-development/` and `3d-only-production/`
 
-## 2. Workstreams and order
+Desktop active meshes/draw calls were 60/60; mobile were 53/53. Desktop render scale was approximately 2.633 (486×267), and mobile was 1.5 (260×405). Exact warm-up, frame intervals, p95/max, over-50 ms counts, and capture paths are in the JSON files.
 
-### P1 — Lazy runtime boundary (first small task; implemented, focused checks pass)
+These newer samples are lower than some older pre-NPC samples. The scene changed and software-renderer runs vary significantly; these short samples do not prove a causal regression or a production speedup. `3D_PERFORMANCE_2026-12-18.json` is an older dated snapshot, not the current 216-mesh result.
 
-- Remove the static runtime value import from `GameCanvas`; dynamically import `GameRuntime` only when a game screen mounts.
-- Guard asynchronous completion with cancellation and destroy any constructed runtime during cleanup.
-- Keep the existing bridge/status UI truthful during chunk loading and report import/construction failures visibly.
-- Preserve the same `GameRuntime`, Phaser scenes, `ActionInput`, session, and props. No save or gameplay changes.
-- Compare production chunk files and run creator/prototype/adventure smoke tests, including exit/re-entry.
+## Reproduce
 
-### P2 — Beneficial code splitting and loading (vendor split implemented; further measurement remains)
+```bash
+npm ci --ignore-scripts --no-audit --no-fund
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
 
-- Separate the Phaser vendor/engine chunk from adventure/scene/content chunks using dynamic import boundaries and Vite 8/Rolldown-supported configuration verified against the installed types.
-- Lazy-load creator/adventure-only UI where measurement shows a benefit; avoid numerous tiny chunks and waterfalls.
-- Preload only the next critical chunk/assets; provide a real loading indicator, error/retry path, and cancellation when leaving a screen.
-- Set a bundle budget from measured target devices. Do not hide warnings by increasing `chunkSizeWarningLimit`.
+GAME3D_PERFORMANCE_OUTPUT=docs/3D_PERFORMANCE_DYNAMIC_SCALING.json \
+GAME3D_PERFORMANCE_FRAMES=.cache/stickverse/frames/3d-only-development \
+node tests/performance/game3d-performance.mjs
 
-### P3 — Scene and asset lifecycle
+GAME3D_PERFORMANCE_MODE=production-preview \
+GAME3D_PERFORMANCE_OUTPUT=docs/3D_PERFORMANCE_PRODUCTION_PREVIEW.json \
+GAME3D_PERFORMANCE_FRAMES=.cache/stickverse/frames/3d-only-production \
+node tests/performance/game3d-performance.mjs
+```
 
-- Inventory texture keys, Graphics objects, tweens, timers, listeners, physics colliders, and scene restarts.
-- Load map-specific images/audio at scene boundaries; share stable common textures; release map-specific resources only when no active scene references them.
-- Make shutdown idempotent and cover late commands/async loads after exit or restart.
-- Cache static scenery where it reduces redraw cost without changing collision or camera behaviour.
-- Test repeated map transitions, save/exit/re-entry, knockout/restart, and long sessions for listener/texture growth.
+Run samples separately, record the renderer, and inspect the actual captures. Do not run development and production samples concurrently and compare them as controlled benchmarks.
 
-### P4 — Rendering and mobile
+## Current observations
 
-- Profile Canvas and hardware WebGL separately in Havenwood, forest combat, shrine effects, roots, and Thornwarden.
-- Reduce per-frame Graphics clearing/redrawing and unnecessary React snapshots only after profiling; batch static geometry and cap particles/effects.
-- Evaluate antialiasing, device-pixel-ratio cap, texture compression/atlas size, draw calls, and FIT scaling on representative mobile hardware.
-- Recompose the mobile HUD/canvas/control layout for readable actors and telegraphs, safe areas, and touch targets; retain normal-layout prompt/notification fixes and reduced-motion/effects options.
-- Never trade away telegraph readability, collision fairness, or input responsiveness for frame rate.
+1. **Software frame pacing needs investigation.** Current idle/moving samples contain many intervals over 50 ms. They are not acceptable evidence for a release frame-rate target.
+2. **Appearance code is a large lazy chunk.** Final `playerAppearance3D` output is about 1,039.82 kB / 253.54 kB gzip. Measure import/parse cost and dependency graph before changing architecture.
+3. **Runtime and WASM remain significant.** `BabylonGameRuntime` is about 288.47 kB / 70.76 kB gzip; Havok WASM is about 2,094.56 kB / 668.98 kB gzip.
+4. **Active draw calls are lower than total mesh count.** Static batching/scaling are implemented, but total 216 meshes, shadows, materials, physics, and CPU/GPU costs still require profiling.
+5. **No long-session evidence exists.** Short heap/frame samples would not establish leak freedom, repeated-transition cleanup, combat/boss memory, or thermal behavior.
 
-### P5 — Saves and state update cost
+## Dependency-ordered optimization work
 
-- Measure `structuredClone`, full `validateGameState`, subscriber notification, and IndexedDB writes under realistic state sizes before optimising.
-- Separate high-frequency transient runtime snapshots from authoritative persistent mutations where beneficial; batch position/play-time/Veyra updates without losing knockout, quest, reward, or checkpoint semantics.
-- Retain validation at save/load and structural trust boundaries, previous-known-good recovery, and schema-2 compatibility. Add real historical fixtures and explicit migrations for any new persisted settings/content.
-- Do not autosave more frequently merely to simplify rendering; IndexedDB writes remain asynchronous and error-visible.
+1. Repeat short samples to quantify variance, then profile representative hardware-accelerated browsers and physical devices.
+2. Capture CPU/GPU frame timelines, long tasks, render/physics/update costs, memory, and network parse/load cost for creator, gameplay, dialogue, combat, and cinematic separately.
+3. Inspect the appearance chunk’s imports and lazy boundaries; reduce unused Babylon feature imports only with before/after measurements and full regression tests.
+4. Profile active draw calls, shadow casters, material switches, transparent effects, static batches, and render scaling at desktop/mobile sizes.
+5. Measure Havok step cost and WASM compile/instantiate time; do not remove physics or collision to improve a benchmark.
+6. Add repeated scene entry/exit, dialogue/cinematic transitions, combat effects, and long-session memory scenarios with disposal assertions.
+7. Set release budgets only from approved target devices and measured requirements. Preserve real gameplay, visual readability, save correctness, and input responsiveness.
 
-### P6 — Input, audio, and errors
+## Claim boundary
 
-- Preserve central action mapping, press consumption, modal pausing, pointer capture, and detach on shutdown. Add visibility/blur reset coverage and test rapid touch cancellation/re-entry.
-- Implement audio only with real assets and a Web Audio graph: user-gesture unlock, music/SFX buses, volume/mute persistence, cleanup, and unsupported-browser errors. Until then, keep the existing honest “audio not implemented” disclosure.
-- Add error boundaries/fallbacks for lazy chunks and asset loads; log actionable diagnostics without exposing save contents or credentials. Test missing/corrupt saves, failed chunk/asset loads, and runtime construction failure.
-
-## 3. Measurement gates
-
-For each increment record: chunk sizes/gzip, navigation and long tasks, frame average/p95/max and long frames, CPU profile top functions, JS heap over a repeated route, texture/asset counts where available, and desktop/mobile captures. Use the same route and browser mode for before/after comparisons.
-
-A performance change is accepted only if it improves the measured target without regressions in the existing real-input chapter tests, save recovery/migration, camera/collision, mobile controls, or error behavior. Physical-device and non-Chromium results remain explicitly separate from sandbox results.
+No hardware acceleration, physical-mobile performance, other-browser compatibility, production speedup, long-session stability, memory certification, or release performance budget is claimed. Current browser correctness passes and software-renderer diagnostics answer different questions.

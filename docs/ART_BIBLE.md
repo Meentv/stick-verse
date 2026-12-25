@@ -1,14 +1,16 @@
 # STICKVERSE ART BIBLE — PROPOSED VISUAL BASELINE
 
-**Status:** IN DEVELOPMENT — proposed production direction; runtime graybox, selected concept references, and scoped Havenwood background/Eira portrait pilots exist  
+**Status:** IN DEVELOPMENT — proposed production direction; current runtime is procedural 3D graybox  
 **Date:** 2026-12-18  
-**Implementation/assets:** Runtime-drawn graybox and React UI remain the baseline; three selected Visual Anchor references, an additional Eira reference, one 960×540 Havenwood far-background WebP, and one 232×284 Eira dialogue-portrait WebP exist. No production sprite sheets, tilesets, Tiled exports, font packages, or audio assets exist; generated-image licences remain unverified
+**Implementation/assets:** Default `/` uses procedural Babylon/Havok meshes/materials, React/CSS UI, seeded ground texture, and synthesized Web Audio. Former 2D concept/reference/runtime image files were deleted; no production asset set is approved
+
+> **Scope and deleted-implementation notice:** The creative direction below remains a proposal. Implementation notes, Phaser/sprite/tile targets, `public/assets` paths, old test totals, and “current” statements in the retained audit below describe the **deleted 2D implementation or earlier proposals**, not available routes/assets/tests. Current 3D rules and inventory are in `ASSET_MANIFEST.md`, `VISUAL_PRODUCTION_PLAN.md`, `CURRENT_STATUS.md`, and `TESTING_REPORT.md`.
 
 ## 1. Audit and purpose
 
-At base commit `ffcf55016627203622162424302f11441ef7bd58`, the repository contained no images, sprites, tilemaps, fonts, audio, UI, or running game. That historical audit is not the current state: the project now has a running Phaser/React game, runtime-drawn graybox scenery/characters/effects, functional interface flows, and six playable Verdant Reach graybox maps.
+At base commit `ffcf55016627203622162424302f11441ef7bd58`, the repository contained no images, sprites, tilemaps, fonts, audio, UI, or running game. That historical audit is not the current state: default `/` now runs one procedural Babylon/Havok Havenwood slice with React interface flows. The former six-map Phaser/2D runtime and its assets were explicitly deleted.
 
-No imported production sprite sheets, Tiled exports, font packages, music, or sound effects exist. Three user-selected Visual Anchor references and an additional Eira reference exist with documented clean-map, aspect-ratio, modular-rig, and alpha/segmentation limitations. A separately exported Havenwood far-background WebP (V1) and Eira dialogue-portrait WebP (V2) have scoped Chromium browser verification; neither completes its asset class. The written brief establishes the desired experience; this document converts it into proposed, testable art rules. Current graybox shapes are implementation placeholders, not approval of every proposal in this baseline.
+No imported production model, texture, font, music, or sound-effect set exists. Former user-selected Visual Anchor references, an additional Eira reference, and the Havenwood background/Eira portrait derivatives were deleted with the 2D assets; their old browser verification is not current and deletion does not resolve provenance/licence questions. The written brief establishes the desired experience; this document converts it into proposed, testable art rules. Current procedural graybox shapes are implementation placeholders, not approval of every proposal in this baseline.
 
 This baseline governs future concept art and production assets. Concept selection is not technical acceptance or a verified release licence. See `ASSET_MANIFEST.md` and `VISUAL_PRODUCTION_PLAN.md` for the exact asset boundary and evidence.
 
@@ -31,7 +33,7 @@ The intended feeling is intimate character animation inside vast, ancient places
 
 ## 4. Proposed technical art targets
 
-These values are starting constraints for production asset work, not verified final engine settings. The current Phaser graybox uses its own runtime dimensions and does not prove these export targets.
+The earlier 2D values below are retained only as historical proposals, not verified Babylon settings or current production requirements. The current 3D graybox uses procedural metre-scale meshes and does not prove these export targets.
 
 | Asset class | Proposed target | Reason |
 |---|---|---|
@@ -213,8 +215,8 @@ No commercial or anime soundtrack may be assumed licensed. Every audio/font/imag
 
 ## 15. Current boundary
 
-- **Completed for scoped increments:** Written visual baseline/QC rules; three selected Visual Anchor references and an additional Eira reference inspected/manifested; V1 Havenwood background and V2 Eira dialogue portrait integrated with fallbacks. Final required suite: **44/44 units, 19/19 Canvas, 1/1 WebGL smoke, strict typecheck, and build**. A derived Eira world sprite failed gameplay readability and was removed.
-- **Next:** Review/revise Eira portrait artefacts/licence and produce remaining NPC portraits one at a time; correct the clean map and 16:9 Havenwood references; approve the modular rig before sprite/animation production; profile combat/boss scenes, hardware WebGL, physical mobile devices, and long-session memory.
-- **New canon:** None. The Eira portrait is a scoped visual pilot, not approval of the proposed cast seed or story canon. All specific dimensions, palettes, proportions, and cast visual seeds here remain proposals.
-- **Release boundary:** V1/V2 are local development pilots, not release integration. The assistant-proposed Eira image is not user-selected or final art/licence approved; art and licence approval must precede release use.
-- **Dependencies:** Approved art direction → reference production → technical import tests → cleaned production assets → manifest/licence/QC records.
+- **Current boundary:** Default `/` contains procedural 3D graybox meshes/materials, React/CSS UI, seeded ground texture, and synthesized audio. Former 2D references, V1/V2 background/portrait pilots, sprites, and their old test totals were deleted and are not current evidence or approved assets.
+- **Next:** Approve current 3D modular rig/material/animation targets; create any new clean map/Havenwood references through a newly approved asset batch; profile current and future 3D combat/boss scenes, hardware WebGL, physical mobile devices, and long-session memory.
+- **New canon:** No story/cast canon is introduced by deleted visual pilots. Current appearance options and procedural character shapes are scoped implementation records, not final cast seeds or production-art approval. Specific dimensions, palettes, proportions, and visual seeds above remain proposals.
+- **Release boundary:** No former V1/V2 asset is available for release integration. Deleted generated-image licence/permission questions are not resolved by deletion; any new asset requires explicit provenance, licence, technical, and visual approval.
+- **Dependencies:** Approved 3D art direction → native greybox → modular rig/material/animation prototypes → real runtime tests → cleaned production assets → manifest/licence/QC records.

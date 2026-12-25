@@ -1,51 +1,57 @@
 # STICKVERSE: THE LAST SIGNAL
 
-Original 2D action-adventure RPG project set in Aetherion.
+Original web-first action-adventure RPG project set in Aetherion. **In development; the full game is not complete.**
 
-## Current status
+## Current runtime
 
-**IN DEVELOPMENT — game version 0.3.0, save schema 2.** The graybox **Verdant Reach: The Awakening** route is playable from character creation through a real chapter ending and post-chapter save/reload. The full original game, later regions, production presentation, expansion features, and endgame are not complete.
+**Package 0.4.0 · game `0.4.0-3d.4` · 3D save schema 4**
 
-Implemented and scenario-tested in the current chapter route:
+The default **`/`** route is now the only game runtime: React + strict TypeScript + Babylon.js 9.40.0 + Havok 1.3.14. There is no Phaser/2D fallback and no supported `?game3d=1` or `?legacy=1` route switch.
 
-- Vite + React + strict TypeScript with Phaser **4.3.0**, WebGL smoke coverage, and deterministic Canvas browser tests.
-- Character creation with saved appearance and starting-weapon choice; appearance does not select a Signature.
-- Runtime-drawn graybox Havenwood, Whispering Forest, Old Watchtower, First Resonance Shrine, Forgotten Roots, and Thornwarden Arena maps, plus a scoped 960×540 Havenwood far-background WebP pilot with vector fallback.
-- A scoped 232×284 Eira dialogue-portrait WebP with initial fallback; it loads only when her dialogue opens and is not a world sprite or animation.
-- Movement, jumping, one-way platforms, collision, camera, target-aware interactions, locked exits, mechanisms, collectibles, and activated-waystone travel.
-- Eira, Kael, Mira, and Orren schedules, branching dialogue, persistent relationships, three side-quest loops, inventory, and readable journal records. Orren’s trust-2 repeat branch can now legitimately reach his trust-3 dialogue.
-- A real main-quest chain: watchtower investigation → three-action Resonance Shrine trial → **Verdant Pulse** awakening at Resonance → ability-sealed root road → ordered Leaf/Stone/Star dungeon puzzle → Thornwarden → return to Eira → chapter-ending panel.
-- Verdant Pulse on **Q** and touch: 10 Veyra cost, 1100 ms cooldown, delayed regeneration, real enemy damage, timed boss-telegraph interruption, and main/optional resonance-seal use. It grants no invincibility.
-- Forgotten Roots and arena sanctuaries with reusable healing, persistent knockout spawns, and transient enemy/boss health on retry.
-- A dedicated three-phase Thornwarden controller with named telegraphs, deterministic patterns, recovery damage openings, pulse resistance, one-time rewards, post-boss world state, and no respawn after the ending save is reloaded.
-- Basic moss-skitter and root-skitter combat with light/heavy attacks, dodge, block, persistent player health, knockout recovery, and exactly-once rewards.
-- Keyboard and touch actions, responsive HUD/map/settings, real-input browser routes, and inspected 390 × 844 combat/Pulse layouts. Small-screen HUD, enemy/boss rosters, trial instructions, and notifications now flow above the canvas; no position or state bypasses are used.
-- Lazy `GameRuntime` loading with cancellation/error feedback and Vite/Rolldown Phaser/React vendor splitting; the production build has no large-chunk warning.
-- Authoritative session state and versioned IndexedDB saves with schema-1 migration, schema-2 saves from game 0.2.0 remaining valid, full-reload restoration, previous-known-good recovery, and confirmed deletion.
-- A separate physics/save-recovery prototype remains available; it is not represented as the adventure.
+The former 2D runtime, image assets, and tests were deliberately removed. Its six-map chapter, side-quest routes, Thornwarden battle, chapter ending, and recovery coverage are **not** available in this build and have not been represented as ported to 3D. See [docs/2D_REMOVAL.md](docs/2D_REMOVAL.md) for the scope record.
 
-Current verification: **44 unit tests in 15 files, 19/19 Canvas browser scenarios, and 1/1 WebGL smoke scenario pass**. Strict typecheck and production build pass with split app/React/Phaser/runtime chunks and no large-chunk warning. See [TESTING_REPORT.md](TESTING_REPORT.md) for exact scope, final profile, and limitations.
+The current 3D vertical slice includes:
+
+- A lazy live character creator and shared gameplay appearance rig.
+- One procedural Havenwood scene with movement, jumping, third-person camera, collision, keyboard/mouse input, and touch controls.
+- Eira’s introduction and main-slice quest; Orren’s persistent choices/journal; Kael’s introduction; and Mira’s observation and real rest interaction.
+- One telegraphed Briarling encounter with weapon-dependent light/heavy attacks, block, dodge, and Verdant Pulse.
+- A waystone/root-gate quest, field journal, and manual local save/continue.
+- Schema-4 saves with a world clock; earlier **3D** schema-1/2/3 records migrate on load. This is not a deleted-2D save converter.
+- Gesture-unlocked synthesized ambience/effects and an eight-second deterministic cinematic with actual PNG capture.
+
+**This is a narrow vertical slice, not chapter-equivalent or the full game.** Kael’s repair quest and Mira’s gathering quest are intentionally not offered until their real pickup routes and rewards exist.
+
+## Verified at this boundary
+
+- Strict TypeScript passes.
+- **30/30 unit tests in 6 files** pass.
+- **7/7 Chromium/WebGL scenarios** pass in **3.0 minutes**, all using default `/`.
+- Production build passes with **626 modules**; no Phaser or deleted 2D asset references are emitted.
+- Fresh development and production-preview performance reports contain `pageErrors: []`. They are short SwiftShader software-renderer samples, not hardware or physical-device certification.
+
+Exact commands, captures, hashes, performance values, and limitations are in [TESTING_REPORT.md](TESTING_REPORT.md). The authoritative feature boundary is [CURRENT_STATUS.md](CURRENT_STATUS.md).
 
 ## Controls
 
-| Action | Keyboard | Touch |
+| Action | Keyboard / mouse | Touch |
 |---|---|---|
-| Move | A/D or arrow keys | Left/Right buttons |
+| Move | WASD / arrows | Directional pad |
+| Camera | Drag / wheel | Drag |
 | Jump | Space | Jump |
-| Interact / advance dialogue | E | Interact / dialogue buttons |
-| Light attack | J | Attack |
-| Heavy attack | K | Heavy |
-| Dodge | L | Dodge |
-| Block (hold) | Shift | Block (hold) |
-| Verdant Pulse after awakening | Q | Pulse (appears only when unlocked) |
-| Pause/menu | Escape | Menu |
+| Interact / advance | E | E / dialogue buttons |
+| Light / heavy attack | J / K | Attack / Heavy |
+| Dodge | Shift | Dodge |
+| Block (hold) | B or right mouse | Block (hold) |
+| Verdant Pulse | Q | Pulse |
+| Pause | Escape | Pause |
 
-Enemy and boss attacks display a **!** telegraph; Thornwarden also names the incoming attack and phase. Blocking reduces damage, dodging avoids it when timed correctly, and recovery openings increase boss damage taken. Menu and dialogue pauses freeze combat timers.
+The Briarling’s visible/text windup can be blocked or dodged. Pulse costs 35 focus and has a six-second cooldown. Mira’s rest restores health, focus, and stamina and advances the world clock by 30 minutes, capped at seven days.
 
-## Run locally
+## Run and verify
 
 ```bash
-npm install
+npm ci
 npm run dev -- --host 0.0.0.0
 ```
 
@@ -54,34 +60,34 @@ npm run typecheck
 npm test
 npm run build
 npm run test:e2e
-npm run test:e2e:webgl
+npm run test:performance:3d
 ```
 
-The browser tests use Chromium bundled through npm, so no external browser download is required.
+For a built-assets performance sample after `npm run build`:
 
-## Explicitly not implemented
+```bash
+GAME3D_PERFORMANCE_MODE=production-preview npm run test:performance:3d
+```
 
-The introductory cinematic, additional Signatures and awakening stages, Vows/Domains, advanced combat combinations, consumable actions, equipment combinations, mastery/rematches, audio, the full production art/tilemap set, Frostfall/Solaris/Skyreach/The Hollow, companions, dynamic weather/events, rivals, Crownless Hunt, Uncrowned, the full main-story ending, endgame/mastery, and New Game Plus.
+Browser tests use Chromium bundled through npm. Performance output defaults to `.cache/stickverse/`; `GAME3D_PERFORMANCE_OUTPUT` and `GAME3D_PERFORMANCE_FRAMES` select explicit report/capture paths.
 
-The current ending is explicitly a **first-chapter ending**, not the ending of Aetherion’s full story. Future-content save fields do not imply playable systems.
+## Explicitly not implemented or certified
 
-## Start here
+- The deleted 2D chapter or full 3D chapter parity: other maps, watchtower/Roots mechanisms, real Kael/Mira pickup quests and rewards, Thornwarden, and the first-chapter conclusion.
+- Later regions, additional Signatures/Vows/Domains, companions, dynamic events, full-story ending, endgame, and New Game Plus.
+- Previous-known-good recovery UI, confirmed save deletion UI, cloud saves, automated backups, and a complete corrupt-save recovery policy. The store has a delete method, but the UI does not expose a confirmed deletion flow.
+- Production art/animation/music/SFX, working video export, and release asset licences.
+- Hardware-accelerated/physical-device/other-browser acceptance, long-session memory certification, and a release performance budget.
+- Complete modal focus/screen-reader accessibility, remapping, and gamepad support.
 
-1. [GAME_BIBLE.md](GAME_BIBLE.md) — creative baseline, twelve-volume plan, and continuity ledger.
-2. [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) — feature dependencies and production order.
-3. [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) — current runtime, state, combat, Veyra, boss, and persistence architecture.
-4. [AI_TESTING_PROTOCOL.md](AI_TESTING_PROTOCOL.md) — executed coverage and remaining acceptance plan.
-5. [CONTENT_STATUS.md](CONTENT_STATUS.md) — scoped implementation status.
+## Documentation
 
-## Visual production planning
+1. [CURRENT_STATUS.md](CURRENT_STATUS.md) — authoritative runtime and verification boundary.
+2. [CONTENT_STATUS.md](CONTENT_STATUS.md) — scoped feature status.
+3. [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) — retained 3D source and save architecture.
+4. [AI_TESTING_PROTOCOL.md](AI_TESTING_PROTOCOL.md) and [TESTING_REPORT.md](TESTING_REPORT.md) — test rules and executed evidence.
+5. [GAME_BIBLE.md](GAME_BIBLE.md) — creative canon and continuity ledger.
+6. [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) — dependency-ordered 3D work.
+7. [docs/2D_REMOVAL.md](docs/2D_REMOVAL.md) — deleted scope and compatibility consequences.
 
-- [Art Bible](docs/ART_BIBLE.md)
-- [Aetherion World-Map Specification](docs/WORLD_MAP.md)
-- [Five Regional Map Specifications](docs/REGION_MAPS.md)
-- [Asset Production Checklist](docs/ASSET_PRODUCTION_CHECKLIST.md)
-- [Repository Audit](docs/REPOSITORY_AUDIT.md)
-- [Visual Production Plan](docs/VISUAL_PRODUCTION_PLAN.md)
-- [Performance Plan](docs/PERFORMANCE_PLAN.md)
-- [Asset Manifest](docs/ASSET_MANIFEST.md)
-
-The current runtime-drawn graybox is deliberately not final art; the scoped Havenwood background and Eira dialogue-portrait pilots do not complete the production set. Concept art is not a production sprite, and an illustrated map is not a production tilemap. Generated-image licences remain unverified; the assistant-proposed Eira portrait also awaits final art approval. No cloud-save, full-milestone, full-game, endgame, or 99.9%-completion claim is made.
+Older files under `docs/` may preserve design or audit history. Their banners identify deleted 2D implementation references; those references are not current routes, assets, or test commands. Procedural meshes, materials, ground texture, and synthesized audio are runtime-generated graybox scope, not an approved production asset collection.

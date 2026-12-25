@@ -7,3 +7,7 @@ playwright-report/
 test-results/
 *.log
 .DS_Store
+
+# Godot 3D project caches and exports
+game3d/.godot/
+game3d/build/

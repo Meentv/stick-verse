@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
-import { createDefaultAppearance } from '../game/state/GameState';
-import type { Appearance } from '../game/state/GameState';
-import { CharacterPreview } from './CharacterPreview';
-import type { CharacterPose, CharacterView } from './CharacterPreview';
+import { createDefaultAppearance } from '../game3d/state/Appearance';
+import type { Appearance } from '../game3d/state/Appearance';
+import type { CharacterPose, CharacterView } from './CharacterPreview3D';
+
+const CharacterPreview3D = lazy(() => import('./CharacterPreview3D').then((module) => ({ default: module.CharacterPreview3D })));
 
 type TabId = 'identity' | 'body' | 'face' | 'hair' | 'clothing' | 'effects';
 type Option = { value: string; label: string };
@@ -20,13 +21,16 @@ const TABS: { id: TabId; label: string }[] = [
 interface CharacterCreatorProps {
   onCancel: () => void;
   onComplete: (appearance: Appearance) => void;
+  initialAppearance?: Appearance;
 }
+
+const fieldTestId = (label: string): string => `creator-${label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
 function SelectField({ label, value, options, onChange }: { label: string; value: string; options: Option[]; onChange: (value: string) => void }) {
   return (
     <label className="creator-field">
       <span>{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)}>{options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
+      <select data-testid={fieldTestId(label)} value={value} onChange={(event) => onChange(event.target.value)}>{options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>
     </label>
   );
 }
@@ -35,7 +39,7 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
   return (
     <label className="creator-field color-field">
       <span>{label}</span>
-      <span className="color-input-wrap"><input type="color" value={value} onChange={(event) => onChange(event.target.value)} /><code>{value}</code></span>
+      <span className="color-input-wrap"><input data-testid={fieldTestId(label)} type="color" value={value} onChange={(event) => onChange(event.target.value)} /><code>{value}</code></span>
     </label>
   );
 }
@@ -46,8 +50,8 @@ function Panel({ children }: { children: ReactNode }) {
 
 const options = (values: string[]): Option[] => values.map((value) => ({ value, label: value.replaceAll('-', ' ').replace(/^./, (letter) => letter.toUpperCase()) }));
 
-export function CharacterCreator({ onCancel, onComplete }: CharacterCreatorProps) {
-  const [appearance, setAppearance] = useState<Appearance>(() => ({ ...createDefaultAppearance(), name: '' }));
+export function CharacterCreator({ onCancel, onComplete, initialAppearance }: CharacterCreatorProps) {
+  const [appearance, setAppearance] = useState<Appearance>(() => initialAppearance ? structuredClone(initialAppearance) : { ...createDefaultAppearance(), name: '' });
   const [tab, setTab] = useState<TabId>('identity');
   const [view, setView] = useState<CharacterView>('front');
   const [pose, setPose] = useState<CharacterPose>('idle');
@@ -57,7 +61,7 @@ export function CharacterCreator({ onCancel, onComplete }: CharacterCreatorProps
 
   const applyPreset = (preset: 'wayfarer' | 'scholar' | 'wanderer'): void => {
     setAppearance((current) => {
-      const base = { ...createDefaultAppearance(), name: current.name, title: current.title };
+      const base = { ...(initialAppearance ?? createDefaultAppearance()), name: current.name, title: current.title };
       if (preset === 'scholar') return { ...base, outfitStyle: 'cloak' as const, accessory: 'necklace' as const, hairStyle: 'wave' as const, outfitColor: '#40566b', startingWeapon: 'acolyte-staff' as const };
       if (preset === 'wanderer') return { ...base, outfitStyle: 'jacket' as const, accessory: 'scarf' as const, hairStyle: 'tie' as const, outfitColor: '#b97b3f', marking: 'scar' as const };
       return { ...base, outfitStyle: 'traveler' as const, accessory: 'headband' as const, hairStyle: 'crop' as const };
@@ -82,12 +86,12 @@ export function CharacterCreator({ onCancel, onComplete }: CharacterCreatorProps
             {(['idle', 'ready'] as CharacterPose[]).map((item) => <button key={item} className={pose === item ? 'selected' : ''} aria-pressed={pose === item} onClick={() => setPose(item)}>{item}</button>)}
           </div>
           <div className="character-preview-stage" style={{ '--preview-zoom': zoom } as CSSProperties}>
-            <CharacterPreview appearance={appearance} view={view} pose={pose} />
+            <Suspense fallback={<div className="character-preview-3d creator-preview-loading" role="status">Loading live 3D preview…</div>}><CharacterPreview3D appearance={appearance} view={view} pose={pose} zoom={zoom} /></Suspense>
           </div>
           <label className="zoom-field">Inspect zoom <input type="range" min="0.75" max="1.35" step="0.05" value={zoom} onChange={(event) => setZoom(Number(event.target.value))} /><span>{Math.round(zoom * 100)}%</span></label>
           <h2>{appearance.name.trim() || 'Unnamed traveller'}{appearance.title && <small> · {appearance.title}</small>}</h2>
           <p>Signature: <strong>Undiscovered</strong></p>
-          <p className="preview-note">Appearance and starting equipment do not choose your Signature or combat discipline.</p>
+          <p className="preview-note">Live Babylon mesh preview using the gameplay rig. Appearance and starting equipment do not choose your Signature or combat discipline.</p>
         </aside>
 
         <section className="creator-form" aria-label="Character customization">
@@ -136,7 +140,7 @@ export function CharacterCreator({ onCancel, onComplete }: CharacterCreatorProps
 
           <div className="creator-confirm">
             <p>{valid ? 'Review the live preview, then begin the prologue.' : 'Enter a character name to continue.'}</p>
-            <button className="button button-primary" data-testid="confirm-character" disabled={!valid} onClick={submit}>Preview complete — Begin</button>
+            <button className="button button-primary" data-testid="confirm-character" disabled={!valid} onClick={submit}>Enter Havenwood in 3D</button>
           </div>
         </section>
       </div>

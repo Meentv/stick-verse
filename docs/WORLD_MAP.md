@@ -1,8 +1,10 @@
 # AETHERION WORLD-MAP DESIGN SPECIFICATION
 
-**Status:** IN DEVELOPMENT — proposed geography pending approval; selected map concept requires clean-label revision  
+**Status:** IN DEVELOPMENT — proposed geography pending approval; no current illustrated/discovery-map asset set  
 **Date:** 2026-12-18  
-**Artwork/playable map:** One 1408×768 labelled concept PNG exists at `public/assets/concepts/world/concept_aetherion_world-map_v01.png`; it has baked-in labels, is not clean/localisable or functional/playable data, and has unverified release permission. No Tiled export exists; functional React map and six runtime-graybox Verdant locations exist
+**Artwork/playable map:** The former labelled concept PNG and all other `public/assets/**` files were deleted. Current default `/` has one procedural 3D Havenwood slice and no functional discovery-map interface or additional playable regions
+
+> **Runtime scope and deleted-implementation notice:** Geography below remains creative proposal. References to six graybox locations, Phaser/Tiled loaders, `src/game/data/maps.ts`, `public/assets`, and old implementation/test status are **deleted 2D history**, not current routes or data. See `CURRENT_STATUS.md`, `CONTENT_STATUS.md`, and `2D_REMOVAL.md`.
 
 ## 1. Purpose and separation of deliverables
 
@@ -10,7 +12,7 @@ The project requires three different things that must not be confused:
 
 1. **Illustrated world map:** an original piece of cartographic concept art communicating geography and wonder.
 2. **Player world/region map interface:** a functional React/game interface showing only discovered information, player position where appropriate, quests, travel points and known gates.
-3. **Playable location maps:** actual Tiled-compatible data loaded by Phaser with collision, spawns, objects and exits.
+3. **Playable location maps:** actual native 3D scene data with collision, spawns, objects and exits. Earlier Tiled/Phaser wording below is historical only.
 
 A painted route is not a playable connection. A map marker is not created until its destination and interaction exist. No part of this document claims otherwise.
 
@@ -50,7 +52,7 @@ These routes must be reconciled with the complete story outline before becoming 
 
 ## 4. Location reference index
 
-IDs below are **proposed stable content IDs** unless a current runtime record uses the same ID. Current graybox map data lives in `src/game/data/maps.ts`; inclusion here does not make every listed location playable.
+IDs below are **proposed stable content IDs** unless a current runtime record uses the same ID. Current Havenwood construction lives under `src/game3d/world/`; the former `src/game/data/maps.ts` was deleted. Inclusion here does not make every listed location playable.
 
 | Region ID | Location | Proposed location ID | Map category |
 |---|---|---|---|
@@ -149,7 +151,7 @@ The schematic is a design/validation tool and may later inform the player map; i
 
 ## 8. Playable map data specification
 
-Each playable location requires an actual Tiled-compatible export adapted to the verified Phaser 4.3.0 loader.
+Each future playable location requires actual native 3D scene/collision data and real runtime verification. Earlier Phaser/Tiled loader instructions below are deleted history, not a current pipeline.
 
 ```text
 Map identity: stable map ID, display name, region ID, version
@@ -174,13 +176,13 @@ Validation must cover tile alignment, collision, player spawn, camera bounds, ob
 - [ ] Inspect composition, regional accuracy, artefacts and readability.
 - [ ] Produce separate labels, legend, regional breakdown, location reference and navigation schematic.
 - [ ] Record every output in the asset manifest with source/licence/status.
-- [x] Build initial functional discovery/map state after runtime-graybox locations existed; expand and audit it for future content.
-- [ ] Produce and test actual Tiled JSON independently of the illustration and runtime graybox.
+- [ ] Build functional discovery/map state only after native 3D locations and discovery/travel mechanics exist; the former React map was deleted.
+- [ ] Produce and test actual native 3D scene/collision data independently of the illustration; the former Tiled/Phaser pipeline was deleted.
 
 ## 10. Current boundary
 
-- **Completed:** Proposed world layout, location index, legend, interface rules and playable-data requirements; current functional React map/discovery/waystone UI; six runtime-graybox Verdant Reach locations.
-- **Next:** Approval/revision, then the clean world-map concept in Visual Anchor Batch 1; continue stabilizing current graybox routes before later-region production.
-- **Unresolved:** Exact continental geography, connection unlocks, broader fast-travel network, secret locations, boss disclosure, production Tiled dimensions, Moonwell Lake, Buried Archive, Thornwake Cavern, and every later region.
-- **New canon:** Continental layouts and unimplemented connections remain proposals. Current runtime map IDs, graybox coordinates, discovered locations, and activated travel points are implementation records only.
-- **Dependencies:** Art bible → world/story consistency → concept map → functional map state → production Tiled data and tests; runtime graybox routes provide earlier feedback but are not final cartography.
+- **Design draft / removed implementation:** Proposed world layout, location index, legend, interface rules and playable-data requirements are drafted. The former functional React map/discovery/waystone UI and six runtime-graybox Verdant Reach locations were deleted; current 3D has one Havenwood slice and no discovery-map interface.
+- **Next:** Approval/revision, then a newly approved clean world-map concept and native 3D discovery interface only after real discovery/travel mechanics exist; stabilize Havenwood before additional native 3D greyboxes.
+- **Unresolved:** Exact continental geography, connection unlocks, broader fast-travel network, secret locations, boss disclosure, native 3D production dimensions, Moonwell Lake, Buried Archive, Thornwake Cavern, and every later region.
+- **New canon:** Continental layouts and unimplemented connections remain proposals. Current Havenwood IDs/layout are scoped implementation records; former runtime map IDs, graybox coordinates, discovered locations, and activated travel points are deleted history.
+- **Dependencies:** Art bible → world/story consistency → approved concept map → native 3D locations and discovery/travel mechanics → functional map state → production scene data and tests.

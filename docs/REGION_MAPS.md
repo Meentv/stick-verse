@@ -1,15 +1,17 @@
 # FIVE REGIONAL MAP SPECIFICATIONS
 
-**Status:** IN DEVELOPMENT — proposed regional layouts; current Verdant graybox route playable, later regions not implemented  
+**Status:** IN DEVELOPMENT — proposed regional layouts; one current 3D Havenwood slice, later regions not implemented  
 **Date:** 2026-12-18
+
+> **Runtime scope and deleted-implementation notice:** Default `/` is Babylon/Havok 3D only. It implements one procedural Havenwood slice with Eira/Orren/Kael/Mira scoped interactions, one Briarling, a waystone/root gate, and schema-4 saves. The six-location Phaser route, old map data/assets/tests, Roots/Thornwarden, and chapter conclusion described below are **deleted 2D history**, not current functionality. Later regions remain unimplemented. See `CURRENT_STATUS.md` and `2D_REMOVAL.md`.
 
 ## 1. Common rules
 
 - All geography, routes, gates, secrets and fast-travel points below are **proposals** unless directly named in the supplied brief.
 - Every region needs a distinct social identity, traversal rule, hazard language, architecture, wildlife, history and optional content—not a palette swap.
-- Regional illustrations and functional player maps are separate from Tiled-compatible playable location data.
+- Regional illustrations and functional player maps are separate from native 3D playable scene/collision data; earlier Tiled-specific wording below is historical.
 - Unknown secrets are not marked. Discovered ability gates may remain as points of interest with clear requirements.
-- For proposed locations, playable dimensions, tile layers, object coordinates and spawn IDs remain unset until level greyboxes and the Phaser loader are tested. Current Verdant graybox coordinates are implemented in `src/game/data/maps.ts`; they are not production Tiled exports.
+- For proposed locations, playable dimensions, object coordinates and spawn IDs remain unset until native 3D greyboxes and runtime loading are tested. Current Havenwood construction is under `src/game3d/world/`; former `src/game/data/maps.ts` coordinates were deleted with the 2D runtime.
 - Boss markers appear only when story disclosure and an actual encounter permit them.
 
 ### Common map deliverable checklist
@@ -43,9 +45,9 @@ Havenwood → Whispering Forest outskirts → Old Watchtower investigation → F
 
 Exact quest ordering for unimplemented locations requires the Story and Quest Bibles; this is a spatial proposal, not a completed script.
 
-### Current implemented graybox route
+### Removed 2D graybox route — historical only
 
-Havenwood → Whispering Forest → Old Watchtower investigation → First Resonance Shrine trial and Verdant Pulse awakening → Pulse-sealed forest route → Forgotten Roots ordered Leaf/Stone/Star seals and optional cache → Thornwarden Arena → return to Eira → first-chapter ending. Roots and Arena have reusable sanctuaries; activated waystones support post-chapter travel. Moonwell Lake, Buried Archive, Thornwake Cavern, and the route beyond the chapter remain unimplemented.
+**Deleted and not playable:** Havenwood → Whispering Forest → Old Watchtower investigation → First Resonance Shrine trial and Verdant Pulse awakening → Pulse-sealed forest route → Forgotten Roots ordered Leaf/Stone/Star seals and optional cache → Thornwarden Arena → return to Eira → first-chapter ending. Roots and Arena formerly had reusable sanctuaries; activated waystones formerly supported post-chapter travel. Moonwell Lake, Buried Archive, Thornwake Cavern, and the route beyond the chapter remain unimplemented in current 3D.
 
 ### Optional routes and secrets
 
@@ -68,7 +70,7 @@ These are proposals; each needs a real map object, reward and persistence flag b
 
 Village NPC positions and schedules; forest route readability; water/collision behaviour; puzzle hints; dungeon checkpoints; boss trigger/arena transition; post-boss exit; secret reward once-only behaviour; save/reload at every supported checkpoint.
 
-**Playable data/status:** IN DEVELOPMENT / VERIFIED for the current six-location runtime-graybox route and its real-input tests. Havenwood, Whispering Forest, Old Watchtower, First Resonance Shrine, Forgotten Roots, and Thornwarden Arena have current coordinates/collision/interactions in `src/game/data/maps.ts`. Production Tiled data, final dimensions/art, Moonwell Lake, Buried Archive, Thornwake Cavern, and broader regional acceptance remain absent.
+**Current 3D playable data/status:** IN DEVELOPMENT / VERIFIED only for the narrow procedural Havenwood slice and its real-input tests. Whispering Forest, Old Watchtower, First Resonance Shrine, Forgotten Roots, and Thornwarden Arena have no current 3D runtime route; their former `src/game/data/maps.ts` data was deleted. Production data/final art, Moonwell Lake, Buried Archive, Thornwake Cavern, chapter conclusion, and broader regional acceptance remain absent.
 
 ---
 
@@ -257,12 +259,12 @@ Before any regional illustration or tilemap becomes canon:
 4. NPCs, quests, enemies, bosses and rewards referenced on a map have real data and implementation plans.
 5. Optional content does not contradict main-story evidence.
 6. Discovery state, fast travel and post-boss/post-story changes persist correctly.
-7. Every playable map passes actual Phaser loading, collision, spawn, camera and transition tests.
+7. Every playable map passes actual native 3D runtime loading, collision, spawn, camera and transition tests; former Phaser-specific checks above are historical.
 
 ## 8. Current boundary
 
-- **Completed:** Five regional design specifications and validation focus drafted; current six-location Verdant graybox route implemented and scenario-tested through its first-chapter ending.
-- **Next:** Approve/revise Verdant Reach production layout and stabilize remaining presentation/living-world scope; later regions remain dependent on stable content and their bibles.
+- **Design draft / removed implementation:** Five regional design specifications and validation focus are drafted. The former six-location 2D Verdant graybox route was scenario-tested through its first-chapter ending before explicit deletion; current 3D contains only the narrow Havenwood slice and no chapter ending.
+- **Next:** Approve/revise Verdant Reach production layout and build the remaining routes as native 3D greyboxes with real interactions and persistence; later regions remain dependent on stable content and their bibles.
 - **Unresolved:** Production routes, coordinates, dimensions, secrets, NPC placement, full quest order, gates, fast travel and boss disclosure; all later-region playable data.
-- **New canon:** Unimplemented spatial proposals require approval. Current graybox routes/coordinates and chapter interactions are implementation records, not final regional canon.
-- **Dependencies:** World/story/character/Veyra bibles → greybox level design → concept illustration → production Tiled data → runtime verification.
+- **New canon:** Unimplemented spatial proposals require approval. Current Havenwood procedural layout and scoped interactions are implementation records, not final regional canon; former graybox routes/coordinates and chapter interactions are deleted history.
+- **Dependencies:** World/story/character/Veyra bibles → native 3D greybox level design → runtime interaction/collision verification → approved production assets → full regional tests.

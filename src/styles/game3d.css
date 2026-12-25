@@ -1,0 +1,179 @@
+.stickverse3d-shell {
+  --sv-ink: #e9e4d2;
+  --sv-muted: #a5b8ae;
+  --sv-teal: #69d4c3;
+  --sv-deep: #081718;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
+  overflow: hidden;
+  color: var(--sv-ink);
+  background: radial-gradient(circle at 50% 0%, #173b38 0%, var(--sv-deep) 68%);
+}
+.game3d-topbar {
+  z-index: 50;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 10px clamp(14px, 3vw, 34px);
+  border-bottom: 1px solid rgb(105 212 195 / 22%);
+  background: rgb(6 20 21 / 92%);
+  box-shadow: 0 8px 30px rgb(0 0 0 / 20%);
+}
+.game3d-brand { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.game3d-brand strong { overflow-wrap: anywhere; font-family: Georgia, serif; font-size: 1.05rem; letter-spacing: 0.03em; }
+.game3d-brand strong span { margin-left: 8px; color: var(--sv-teal); font-family: inherit; font-size: 0.7rem; letter-spacing: 0.16em; }
+.game3d-top-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.game3d-top-actions .button { min-height: 38px; padding: 8px 13px; font-size: 0.76rem; }
+.game3d-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #0b2224; }
+.game3d-canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+.game3d-canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--sv-teal); }
+.game3d-overlay { position: absolute; z-index: 30; inset: 0; display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 24px; background: rgb(3 14 16 / 72%); backdrop-filter: blur(5px); }
+.game3d-title-overlay { background: radial-gradient(circle at 50% 40%, rgb(21 68 59 / 68%), rgb(3 14 16 / 92%)); }
+.game3d-title-card { width: min(680px, 100%); min-width: 0; padding: clamp(26px, 5vw, 54px); border: 1px solid rgb(105 212 195 / 35%); background: linear-gradient(145deg, rgb(11 34 33 / 94%), rgb(5 18 21 / 96%)); box-shadow: 0 24px 90px rgb(0 0 0 / 45%); text-align: center; }
+.game3d-title-card h1 { margin: 16px 0 0; color: #f0e8ce; font-family: Georgia, serif; font-size: clamp(3.2rem, 8vw, 6rem); font-weight: 400; letter-spacing: 0.08em; line-height: 0.9; text-shadow: 0 0 35px rgb(105 212 195 / 20%); }
+.game3d-title-card h2 { margin: 14px 0 22px; color: #d8a85d; font-size: clamp(0.85rem, 2vw, 1.1rem); font-weight: 500; letter-spacing: 0.32em; }
+.game3d-title-card p { max-width: 52ch; margin: 0 auto 22px; color: #c2d0c4; font-size: 0.95rem; line-height: 1.65; }
+.game3d-title-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.game3d-title-card .game3d-honesty { margin: 22px auto 10px; color: #8fa99e; font-size: 0.74rem; line-height: 1.5; }
+.game3d-title-card .game3d-save-summary { margin: 18px auto 0; color: var(--sv-teal); font-size: 0.78rem; }
+.game3d-loading, .game3d-error { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 540px; padding: 30px; text-align: center; }
+.game3d-loading span:last-child, .game3d-error p { color: var(--sv-muted); line-height: 1.5; }
+.game3d-error { color: #ffb9a6; }
+.game3d-error .button { margin: 4px; }
+.game3d-spinner { width: 34px; height: 34px; border: 3px solid rgb(105 212 195 / 20%); border-top-color: var(--sv-teal); border-radius: 50%; animation: game3d-spin 1s linear infinite; }
+@keyframes game3d-spin { to { transform: rotate(360deg); } }
+.game3d-hud { position: absolute; z-index: 8; top: 16px; right: 16px; left: 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; pointer-events: none; }
+.game3d-vitals { display: flex; flex-direction: column; gap: 7px; width: 190px; padding: 12px; border: 1px solid rgb(105 212 195 / 20%); background: rgb(5 20 21 / 72%); backdrop-filter: blur(8px); }
+.game3d-bar-label { display: flex; justify-content: space-between; margin-bottom: 4px; color: #d7e2d5; font-size: 0.65rem; letter-spacing: 0.04em; }
+.game3d-bar-track { height: 7px; overflow: hidden; border-radius: 8px; background: rgb(255 255 255 / 12%); }
+.game3d-bar-fill { height: 100%; border-radius: inherit; transition: width 120ms linear; }
+.game3d-bar-health .game3d-bar-fill { background: linear-gradient(90deg, #b95f52, #ef9a73); }
+.game3d-bar-focus .game3d-bar-fill { background: linear-gradient(90deg, #278f91, #69e2d0); }
+.game3d-bar-stamina .game3d-bar-fill { background: linear-gradient(90deg, #a67b3e, #e4c276); }
+.game3d-pulse-status { color: var(--sv-teal); font-size: 0.62rem; letter-spacing: 0.04em; }
+.game3d-quest-card { display: flex; flex-direction: column; gap: 6px; max-width: 370px; padding: 12px 15px; border-right: 2px solid #d8a85d; background: linear-gradient(90deg, transparent, rgb(5 20 21 / 78%)); text-align: right; }
+.game3d-quest-card strong { color: #f0e5c9; font-family: Georgia, serif; font-size: 0.95rem; font-weight: 400; line-height: 1.35; }
+.game3d-quest-card > span:last-child { color: #d8a85d; font-size: 0.7rem; }
+.game3d-quest-card .game3d-telegraph { color: #ffd48a; font-size: 0.72rem; font-weight: 700; line-height: 1.4; }
+.game3d-controls-hint { position: absolute; z-index: 7; right: 16px; bottom: 12px; left: 16px; color: rgb(229 238 218 / 72%); font-size: 0.68rem; text-align: center; text-shadow: 0 2px 5px #000; pointer-events: none; }
+.game3d-interaction-prompt { position: absolute; z-index: 12; bottom: 42px; left: 50%; min-height: 44px; padding: 10px 18px; transform: translateX(-50%); border: 1px solid var(--sv-teal); border-radius: 4px; color: #eaf7e9; background: rgb(8 35 33 / 92%); box-shadow: 0 5px 25px rgb(0 0 0 / 35%); cursor: pointer; font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
+.game3d-interaction-prompt:hover { background: #1d5a4d; }
+.game3d-notice { position: absolute; z-index: 20; bottom: 74px; pointer-events: none; left: 50%; display: flex; align-items: center; gap: 12px; width: min(560px, calc(100% - 32px)); padding: 11px 14px; transform: translateX(-50%); border: 1px solid rgb(105 212 195 / 45%); background: rgb(5 25 25 / 94%); box-shadow: 0 8px 30px rgb(0 0 0 / 35%); color: #d9eee0; font-size: 0.78rem; line-height: 1.4; }
+.game3d-notice button { flex: 0 0 auto; border: 0; color: inherit; background: transparent; cursor: pointer; font-size: 1.2rem; pointer-events: auto; }
+.game3d-notice-success { border-color: #69d4a5; }
+.game3d-notice-warning { border-color: #e2b46c; color: #f5dfb5; }
+.game3d-notice-error { border-color: #e8907d; color: #ffc1b2; }
+.game3d-panel, .game3d-dialogue-panel, .game3d-cinematic-panel { display: flex; flex-direction: column; gap: 12px; width: min(430px, 100%); padding: 28px; border: 1px solid rgb(105 212 195 / 35%); background: rgb(7 27 28 / 97%); box-shadow: 0 20px 70px rgb(0 0 0 / 50%); text-align: center; }
+.game3d-panel h2, .game3d-cinematic-panel h2 { margin: 0 0 8px; font-family: Georgia, serif; font-weight: 400; }
+.game3d-panel .button, .game3d-dialogue-panel .button, .game3d-cinematic-panel .button { width: 100%; }
+.game3d-checkbox { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: var(--sv-muted); font-size: 0.8rem; }
+.game3d-checkbox input { width: 18px; height: 18px; accent-color: var(--sv-teal); }
+.game3d-dialogue-overlay { align-items: end; padding-bottom: 42px; background: linear-gradient(transparent 30%, rgb(3 14 16 / 82%)); backdrop-filter: none; }
+.game3d-dialogue-panel { width: min(760px, 100%); border-left: 3px solid var(--sv-teal); text-align: left; }
+.game3d-dialogue-panel p { min-height: 3.2em; margin: 4px 0 10px; color: #f0e8d4; font-family: Georgia, serif; font-size: 1.15rem; line-height: 1.55; }
+.game3d-dialogue-panel > div { display: flex; gap: 10px; }
+.game3d-dialogue-panel > div .button { width: auto; }
+.game3d-dialogue-panel > div.game3d-dialogue-actions { flex-wrap: wrap; }
+.game3d-dialogue-actions [data-testid^="game3d-dialogue-choice-"] { flex: 1 1 100%; text-align: left; }
+.game3d-dialogue-actions [data-testid="game3d-dialogue-leave"] { margin-left: auto; }
+.game3d-journal-overlay { z-index: 40; overflow-y: auto; }
+.game3d-panel.game3d-journal-panel { width: min(720px, 100%); max-height: 90dvh; overflow-y: auto; text-align: left; }
+.game3d-journal-panel h2 { overflow-wrap: anywhere; }
+.game3d-journal-objective { padding: 12px 14px; border-left: 2px solid #d8a85d; background: rgb(216 168 93 / 7%); }
+.game3d-journal-objective strong, .game3d-journal-entries article > strong { color: #f0e5c9; font-family: Georgia, serif; font-weight: 400; }
+.game3d-journal-objective p, .game3d-journal-entries article p, .game3d-journal-empty { margin: 6px 0 0; color: #bfd0c3; font-size: 0.84rem; line-height: 1.55; }
+.game3d-journal-entries { display: flex; flex-direction: column; gap: 12px; }
+.game3d-journal-entries article { display: flex; flex-direction: column; gap: 5px; padding: 12px 0; border-top: 1px solid rgb(105 212 195 / 18%); }
+.game3d-cinematic-overlay { background: rgb(3 14 16 / 82%); }
+.game3d-cinematic-panel { width: min(600px, 100%); }
+.game3d-cinematic-panel label { color: var(--sv-muted); font-size: 0.78rem; text-align: left; }
+.game3d-cinematic-panel input[type="range"] { width: 100%; accent-color: var(--sv-teal); cursor: pointer; }
+.game3d-cinematic-panel p { margin: 0; color: var(--sv-muted); font-size: 0.72rem; line-height: 1.5; }
+.game3d-cinematic-title { min-height: 1.4em; color: #f3d18c; font-family: Georgia, serif; font-size: 1.25rem; letter-spacing: 0.22em; }
+.game3d-cinematic-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.game3d-cinematic-actions .button { flex: 1 1 130px; width: auto; }
+.game3d-runtime-strip { display: flex; flex: 0 0 auto; justify-content: space-between; gap: 16px; min-height: 32px; padding: 7px clamp(14px, 3vw, 34px); border-top: 1px solid rgb(105 212 195 / 16%); color: #8fa99e; background: #071617; font: 0.68rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+.game3d-touch-controls { position: absolute; z-index: 16; right: 14px; bottom: 34px; left: 14px; display: none; align-items: end; justify-content: space-between; pointer-events: none; }
+.game3d-touch-controls button { min-width: 48px; min-height: 48px; padding: 7px; border: 1px solid rgb(105 212 195 / 65%); border-radius: 10px; color: #e8f4e5; background: rgb(11 52 47 / 82%); box-shadow: 0 3px 12px rgb(0 0 0 / 25%); font-size: 0.68rem; font-weight: 800; touch-action: none; user-select: none; pointer-events: auto; }
+.game3d-touch-controls button:active { background: #2d8170; }
+.game3d-dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 4px; }
+.game3d-dpad button { display: grid; place-items: center; min-width: 46px; min-height: 46px; padding: 0; font-size: 1rem; }
+.game3d-dpad-icon { display: block; width: 0; height: 0; }
+.game3d-dpad-icon-up { border-right: 6px solid transparent; border-bottom: 9px solid #e8f4e5; border-left: 6px solid transparent; }
+.game3d-dpad-icon-down { border-top: 9px solid #e8f4e5; border-right: 6px solid transparent; border-left: 6px solid transparent; }
+.game3d-dpad-icon-left { border-top: 6px solid transparent; border-right: 9px solid #e8f4e5; border-bottom: 6px solid transparent; }
+.game3d-dpad-icon-right { border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid #e8f4e5; }
+.game3d-dpad-up { grid-column: 2; grid-row: 1; }
+.game3d-dpad-left { grid-column: 1; grid-row: 2; }
+.game3d-dpad-down { grid-column: 2; grid-row: 3; }
+.game3d-dpad-right { grid-column: 3; grid-row: 2; }
+.game3d-touch-actions { display: grid; grid-template-columns: repeat(4, 52px); gap: 6px; }
+.game3d-creator-screen { position: fixed; z-index: 200; inset: 0; overflow-y: auto; background: #0c1515; }
+.game3d-help-overlay { position: fixed; z-index: 100; overflow-y: auto; }
+.game3d-help-panel { width: min(800px, 100%); max-height: 90dvh; overflow-y: auto; text-align: left; }
+.game3d-help-panel h2 { text-align: center; }
+.game3d-help-panel > .button { align-self: center; width: auto; }
+.game3d-help-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.game3d-help-grid > div { padding: 14px; border: 1px solid rgb(105 212 195 / 18%); background: rgb(255 255 255 / 3%); }
+.game3d-help-grid strong { color: var(--sv-teal); font-family: Georgia, serif; font-weight: 400; }
+.game3d-help-grid p { margin: 8px 0 0; color: #bfd0c3; font-size: 0.8rem; line-height: 1.65; }
+
+@media (pointer: coarse), (max-width: 760px) {
+  .stickverse3d-shell { height: auto; min-height: 100dvh; overflow: visible; }
+  .game3d-topbar { align-items: flex-start; min-height: 58px; padding: 8px 12px; }
+  .game3d-brand strong { font-size: 0.88rem; }
+  .game3d-brand .eyebrow { font-size: 0.55rem; }
+  .game3d-top-actions { gap: 5px; }
+  .game3d-top-actions .button { min-height: 36px; padding: 6px 8px; font-size: 0.65rem; }
+  .game3d-top-actions [data-testid="game3d-mute"] { display: none; }
+  .game3d-stage { flex: none; height: 70dvh; min-height: 440px; }
+  .game3d-hud { top: 8px; right: 8px; left: 8px; flex-direction: column; gap: 6px; }
+  .game3d-vitals { flex-direction: row; flex-wrap: wrap; width: 100%; gap: 8px; padding: 8px; }
+  .game3d-pulse-status { flex-basis: 100%; text-align: center; }
+  .game3d-bar { flex: 1; min-width: 0; }
+  .game3d-bar-label { font-size: 0.56rem; }
+  .game3d-bar-label span:last-child { display: none; }
+  .game3d-quest-card { max-width: 100%; padding: 7px 10px; text-align: left; }
+  .game3d-quest-card strong { font-size: 0.78rem; }
+  .game3d-quest-card > span:last-child { font-size: 0.62rem; }
+  .game3d-controls-hint { display: none; }
+  .game3d-touch-controls { display: flex; bottom: 10px; }
+  .game3d-interaction-prompt { bottom: 164px; max-width: calc(100% - 24px); font-size: 0.72rem; white-space: normal; }
+  .game3d-notice { bottom: 224px; font-size: 0.7rem; }
+  .game3d-stage:not(:has(.game3d-interaction-prompt)) .game3d-notice { bottom: 164px; }
+  .game3d-runtime-strip { flex-direction: column; gap: 3px; padding: 7px 12px; font-size: 0.6rem; }
+  .game3d-title-card { padding: 24px 18px; }
+  .game3d-title-card h1 { font-size: clamp(2.35rem, 10.5vw, 4rem); letter-spacing: 0.05em; }
+  .game3d-title-card h2 { font-size: 0.72rem; letter-spacing: 0.2em; }
+  .game3d-title-card p { font-size: 0.82rem; }
+  .game3d-title-actions { flex-direction: column; }
+  .game3d-title-actions .button { width: 100%; }
+  .game3d-dialogue-overlay { padding: 12px 12px 174px; }
+  .game3d-dialogue-panel { padding: 18px; }
+  .game3d-dialogue-panel p { font-size: 1rem; }
+  .game3d-cinematic-panel, .game3d-panel { padding: 20px; }
+  .game3d-help-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 430px) {
+  .game3d-topbar { flex-direction: column; gap: 7px; }
+  .game3d-top-actions { width: 100%; justify-content: flex-start; }
+  .game3d-stage { height: 72dvh; min-height: 480px; }
+  .game3d-touch-controls { right: 8px; left: 8px; }
+  .game3d-dpad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); }
+  .game3d-dpad button { min-width: 44px; min-height: 44px; font-size: 1rem; }
+  .game3d-touch-actions { grid-template-columns: repeat(4, 44px); gap: 4px; }
+  .game3d-touch-actions button { min-width: 44px; min-height: 44px; font-size: 0.62rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game3d-spinner { animation: none; }
+  .game3d-bar-fill { transition: none; }
+}

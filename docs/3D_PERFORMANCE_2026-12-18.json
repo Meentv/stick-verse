@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-18",
+  "packageVersion": "0.4.0",
+  "mode": "Vite development",
+  "browser": "Chromium 158 / SwiftShader WebGL 2",
+  "warning": "Sandbox sample only; not hardware-accelerated, physical-device, production-preview, or long-session performance evidence.",
+  "samples": [
+    {
+      "name": "desktop",
+      "idle": {
+        "frames": 39,
+        "seconds": 5.175000000000373,
+        "fps": 7.536231884057428,
+        "meanMs": 132.69230769231726,
+        "p95Ms": 483.3000000000002,
+        "maxMs": 566.6999999999998,
+        "over50Ms": 29
+      },
+      "moving": {
+        "frames": 44,
+        "seconds": 5.015000000000185,
+        "fps": 8.773678963110344,
+        "meanMs": 113.97727272727694,
+        "p95Ms": 166.6999999999989,
+        "maxMs": 266.8000000000011,
+        "over50Ms": 42
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "quality": "performance",
+      "strip": "play · 9 fps · 137 meshes\nx -0.00 · y 0.90 · z 7.27 · grounded",
+      "pageErrors": []
+    },
+    {
+      "name": "mobile",
+      "idle": {
+        "frames": 136,
+        "seconds": 5.019100000000093,
+        "fps": 27.096491402840645,
+        "meanMs": 36.90514705882421,
+        "p95Ms": 66.69999999999982,
+        "maxMs": 83.40000000000146,
+        "over50Ms": 17
+      },
+      "moving": {
+        "frames": 129,
+        "seconds": 5.0246,
+        "fps": 25.673685467499897,
+        "meanMs": 38.950387596899226,
+        "p95Ms": 66.70000000000073,
+        "maxMs": 66.70000000000073,
+        "over50Ms": 21
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "quality": "performance",
+      "strip": "play · 26 fps · 137 meshes\nx -0.00 · y 0.90 · z 6.18 · grounded",
+      "pageErrors": []
+    }
+  ]
+}

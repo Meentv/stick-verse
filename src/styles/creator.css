@@ -8,7 +8,10 @@
 .preview-toolbar button, .preset-row button, .creator-tabs button { min-height: 36px; padding: 7px 12px; border: 1px solid #365c55; background: #172b2a; color: #c9c1b2; cursor: pointer; text-transform: capitalize; }
 .preview-toolbar button.selected, .creator-tabs button.selected { color: #101c1b; background: #78c6c2; border-color: #78c6c2; }
 .character-preview-stage { height: 390px; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle at 50% 42%, #244a3a 0, #172b2a 48%, #101c1b 100%); }
-.character-preview-svg { width: 100%; height: 100%; transform: scale(var(--preview-zoom, 1)); transition: transform 160ms ease; }
+.character-preview-3d { position: relative; width: 100%; height: 100%; }
+.creator-preview-loading { display: grid; place-items: center; padding: 24px; color: #bfd0c3; font-size: .8rem; text-align: center; }
+.character-preview-3d canvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+.character-preview-3d p { position: absolute; right: 12px; bottom: 12px; left: 12px; margin: 0; padding: 10px; background: rgb(7 27 28 / 94%); color: #f0d7b0; font-size: .75rem; }
 .cosmetic-preview { transform-origin: center; animation: cosmetic-drift 3s ease-in-out infinite alternate; }
 .cosmetic-embers { stroke-dasharray: 3 7; }
 .cosmetic-ripples { stroke-dasharray: 8 5; }
@@ -39,7 +42,6 @@
   .creator-layout { grid-template-columns: 1fr; }
   .creator-preview-panel { position: relative; top: 0; }
   .character-preview-stage { height: 330px; }
-  .character-preview-svg { max-width: 340px; }
 }
 @media (max-width: 560px) {
   .creator-shell { padding: 12px 10px 24px; }
@@ -49,4 +51,4 @@
   .creator-form { padding: 12px; }
   .preset-row span { width: 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .cosmetic-preview { animation: none; } .character-preview-svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cosmetic-preview { animation: none; } }

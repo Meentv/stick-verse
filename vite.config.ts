@@ -18,7 +18,6 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: 'phaser-vendor', test: /node_modules[\\/]phaser[\\/]/, priority: 20 },
             { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 10 },
           ],
         },

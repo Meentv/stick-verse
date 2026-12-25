@@ -1,12 +1,14 @@
 # STICKVERSE: THE LAST SIGNAL — GAME BIBLE
 
 **World:** Aetherion  
-**Document state:** IN DEVELOPMENT — playable graybox first-chapter route; full game not complete  
+**Document state:** IN DEVELOPMENT — default Babylon/Havok 3D vertical slice; full game not complete  
 **Audit date:** 2026-12-18  
-**Game / save schema:** 0.3.0 / 2  
+**Game / save schema:** `0.4.0-3d.4` / schema 4  
 **Branch:** `arena/635d2597-stick-verse`
 
-> **Status warning:** The repository contains a scenario-tested playable graybox first chapter, `Verdant Reach: The Awakening`, with creator, six maps, side quests, Signature tutorial, Verdant Pulse, dungeon/checkpoints, Thornwarden, a first-chapter ending, and schema-2 local saves. It does not contain a complete production art/audio set, later regions, the full-story ending, or endgame. Three selected Visual Anchor references, an additional Eira reference, and scoped Havenwood background/Eira dialogue-portrait pilots exist but are not a verified production asset collection. This document preserves the creative brief and records current continuity; read `CONTENT_STATUS.md` and `TESTING_REPORT.md` for exact verification scope.
+> **Current implementation warning:** Default `/` is the only supported game runtime. The former 2D runtime, assets, and tests were explicitly deleted; its six-map chapter, side quests, Thornwarden, chapter ending, and recovery coverage are not available and are not claimed as 3D parity. The current slice contains a live creator, one Havenwood map, Eira/Orren/Kael/Mira scoped interactions, one Briarling, combat/gates, schema-4 local saves, synthesized audio, and deterministic PNG capture. Read `CURRENT_STATUS.md`, `CONTENT_STATUS.md`, `TESTING_REPORT.md`, and `docs/2D_REMOVAL.md` for exact scope.
+>
+> **3D direction and implementation (2026-12-18):** The approved direction remains web-first full 3D with deterministic cinematic presentation and a native PC phase only after web completion. Babylon.js 9.40.0/Havok 1.3.14 with React/strict TypeScript/Vite is the implemented stack. Earlier Phaser/2D and Godot selections are superseded history, not alternate runtimes. Full chapter parity, production assets, video export, later regions, full-story ending, and endgame remain incomplete.
 
 ---
 
@@ -47,7 +49,7 @@ Every proposed change receives a continuity-ledger entry with its rationale, aff
 
 The following facts come directly from the supplied brief:
 
-- STICKVERSE: THE LAST SIGNAL is an original 2D action-adventure RPG set in Aetherion.
+- STICKVERSE: THE LAST SIGNAL is an original action-adventure RPG set in Aetherion. The current presentation direction is full 3D; the earlier 2D brief is superseded presentation history.
 - The player creates a protagonist rather than selecting a predetermined hero.
 - Appearance does not determine combat discipline or Signature.
 - The Core Signal once connected civilizations through relationships among life, energy, memory, and nature.
@@ -71,10 +73,10 @@ The following facts come directly from the supplied brief:
 
 **Title:** STICKVERSE: THE LAST SIGNAL  
 **World:** Aetherion  
-**Genre:** 2D action-adventure RPG with open-region exploration, platforming, character progression, and story-driven encounters  
+**Genre:** 3D action-adventure RPG with open-region exploration, platforming, character progression, and story-driven encounters  
 **Primary platform:** Desktop and mobile web browsers, subject to actual device testing  
-**Requested stack:** Phaser 4.3.0, TypeScript, React, Vite, WebGL with appropriate fallback, Web Audio, IndexedDB, and Tiled-compatible map workflows  
-**Art identity:** Expressive, ink-defined stickfigure-inspired characters inside richly layered fantasy environments  
+**Current stack:** Babylon.js 9.40.0, Havok 1.3.14, TypeScript, React, Vite, WebGL, Web Audio, and IndexedDB. Earlier Phaser/Tiled workflows are historical proposals, not current dependencies  
+**Art identity:** Expressive stickfigure-inspired characters inside richly layered fantasy environments; the current implementation uses procedural 3D graybox rigs, not final production art  
 **Design target:** A personal fantasy adventure whose combat, relationships, discoveries, and mysteries remain memorable beyond a single boss victory
 
 The phrase “open-world” does not require one uninterrupted scene or every region at launch. Aetherion will use interconnected, manageable scenes with persistent world state and meaningful returns to earlier locations.
@@ -170,15 +172,15 @@ The detailed proposed visual baseline is in `docs/ART_BIBLE.md`. Environments us
 
 Audio is original or properly licensed, with separate controls for music, ambience, effects, and interface where supported. Exploration, settlements, dungeons, combat, and bosses require distinct adaptive states.
 
-React surrounds Phaser with menus and accessible overlays; gameplay remains in Phaser. Required interface groups include main menu, HUD, dialogue, character, inventory, equipment, abilities, Veyra, journal, quests, maps, settings, pause, save/load, achievements, and post-game interfaces when those systems exist. A control is not shown as available until its action works.
+React surrounds the Babylon/Havok runtime with menus and accessible overlays; real-time 3D gameplay remains in the Babylon runtime. Required interface groups include main menu, HUD, dialogue, character, inventory, equipment, abilities, Veyra, journal, quests, maps, settings, pause, save/load, achievements, and post-game interfaces when those systems exist. A control is not shown as available until its action works.
 
 Accessibility includes readable text, adjustable dialogue speed, volume controls, pause, remapping where supported, screen-effect controls, clear instructions, non-colour telegraph cues, save-action confirmation, and tested touch/controller support only when actually implemented.
 
 ## 12. Technical direction
 
-The proposed architecture separates:
+The retained architecture separates:
 
-- Phaser scenes and real-time entities.
+- Babylon scenes, procedural real-time entities, and Havok physics.
 - Typed content data for characters, dialogue, quests, items, encounters, and events.
 - A session/state layer with explicit ownership.
 - React menus and overlays subscribed to state snapshots.
@@ -186,7 +188,7 @@ The proposed architecture separates:
 - Region-scoped asset loading and cleanup.
 - Unit, integration, and browser-level scenario tests.
 
-See `TECHNICAL_ARCHITECTURE.md` for the proposed boundaries and risks. No cloud-save claim will be made for local persistence.
+See `TECHNICAL_ARCHITECTURE.md` for the retained boundaries and risks. No cloud-save claim will be made for local persistence.
 
 ## 13. Scope and definition of done
 
@@ -227,7 +229,7 @@ Volumes may be drafted iteratively when a dependency needs an early decision, bu
 
 # PART IV — EXPANSION INTEGRATION: 29 PROFESSIONAL FEATURES
 
-The expansion is accepted as a **design programme**, not as completed functionality. No full expansion feature is marked VERIFIED. Foundational increments now exist for scheduled NPCs, relationships, journal entries, one enemy controller, collectible rewards, simple mechanisms, creator cosmetics, accessibility basics, and typed content validation; these do not satisfy the full features. Detailed dependencies and acceptance anchors are in `DEVELOPMENT_ROADMAP.md` and `AI_TESTING_PROTOCOL.md`.
+The expansion is accepted as a **design programme**, not as completed functionality. No full expansion feature is marked VERIFIED. Current scoped increments exist for four dialogue NPCs (without schedules), relationships, journal entries, one enemy controller, a linear ability gate, creator cosmetics, accessibility basics, and typed state validation; these do not satisfy the full features. Detailed dependencies and acceptance anchors are in `DEVELOPMENT_ROADMAP.md` and `AI_TESTING_PROTOCOL.md`.
 
 ## 14. Living-world additions
 
@@ -266,11 +268,11 @@ Accessibility, save recovery, loading and error states, performance monitoring, 
 ## 20. Production structure
 
 1. **Approve foundation and art direction.** Resolve the explicit proposals in this baseline.
-2. **Milestone A0 — foundation spike.** Bootstrap the stack and prove one small interactive Phaser scene with tests.
+2. **Milestone A0 — foundation spike.** Bootstrap the stack and prove one small interactive Babylon/Havok scene with tests.
 3. **Milestone 1 — state and persistence.** Establish versioned state, local saves, recovery, and scenario tests.
 4. **Milestone 2 — interaction foundation.** Prove movement, collision, camera, interaction, dialogue, and basic combat independently.
 5. **Milestone 3 — Havenwood vertical slice.** Integrate creation, arrival, Eira, core NPCs, a quest, and saving.
-6. **Milestone 4 — first chapter.** Add forest exploration, puzzles, enemies, Signature discovery, dungeon, Thornwarden, and conclusion. **Current increment:** the documented graybox gameplay route and chapter ending pass; production presentation, balance/replay review, and full milestone acceptance remain open.
+6. **Milestone 4 — first chapter.** Add forest exploration, puzzles, enemies, Signature discovery, dungeon, Thornwarden, and conclusion. **Current 3D state:** NOT ACHIEVED. The former 2D route and ending were deleted by explicit decision and must be rebuilt natively in 3D; production presentation, balance/replay review, and full milestone acceptance remain open.
 7. **Stabilise before expansion.** Complete regression, performance, desktop/mobile, and save/load review.
 8. **Expand reusable systems and regions.** Add living-world features and later regions through controlled milestones.
 9. **Endgame and post-launch.** Implement only after main-story completion flow and mastery prerequisites exist.
@@ -285,24 +287,29 @@ Accessibility, save recovery, loading and error states, performance monitoring, 
 | CL-004 | At base commit `ffcf550`, 29 expansion features had design briefs but no implementation | Historical audit fact | Confirmed for that base commit only; current scoped increments are recorded separately | ROADMAP, CONTENT_STATUS |
 | CL-005 | Crownless Hunt phases and Aetherion Mastery threshold | Supplied expansion canon | Established at concept level; details unresolved | POST_GAME_DESIGN (planned), CROWNLESS_HUNT (planned) |
 | CL-006 | Logical resolution, tile/frame sizes, palettes, and map layout in art documents | Art/geography proposal | **Pending approval** | ART_BIBLE, WORLD_MAP, REGION_MAPS |
-| CL-007 | React overlay + Phaser runtime + versioned IndexedDB architecture | Technical decision | Implemented for foundation; adventure integration ongoing | TECHNICAL_ARCHITECTURE |
-| CL-008 | User authorized autonomous continuation without further consent gates | Production authorization | Confirmed in latest user message | DEVELOPMENT_ROADMAP |
-| CL-009 | A0 graybox and A1 prototype local persistence | Implementation record | VERIFIED only for documented limited scopes | TESTING_REPORT, CONTENT_STATUS |
-| CL-010 | Creator appearance, six graybox maps, NPC/dialogue/quest/journal/relationship routes and waystone travel | Implementation record | Scenario-tested current scope; B2/B3 and full main story not marked complete | CONTENT_STATUS, TESTING_REPORT |
-| CL-011 | Save schema 2 at game 0.3.0 with schema-1 migration and current-state recovery | Technical decision | Implemented and tested for current state; game-0.2.0 schema-2 saves remain valid; future migrations still required | GAME_STATE, SAVE_REPOSITORY, TESTING_REPORT |
-| CL-012 | Flag-awakened normal skitters with light/heavy/dodge/block, knockout recovery and one-time rewards | Implementation record | VERIFIED for moss-skitter and root-skitter scopes; advanced combat absent | COMBAT_SYSTEM, ENEMY_ENTITY, TESTING_REPORT |
-| CL-013 | Verdant Pulse, Resonance tutorial, ordered root seals, Roots/Arena sanctuaries and three-phase Thornwarden | Implementation record | VERIFIED only for current graybox chapter route; other Signatures, production presentation and full B4 acceptance remain open | VEYRA_SYSTEM, THORNWARDEN_SYSTEM, CONTENT_STATUS, TESTING_REPORT |
-| CL-014 | Real first-chapter ending, ending save/reload, post-chapter dialogue/travel and no cleared-boss respawn | Implementation record | VERIFIED for first chapter only; not the full-story ending or NG+ | ADVENTURE_SCENE, GAME_SESSION, TESTING_REPORT |
-| CL-015 | Lazy GameRuntime loading, cancellation/error feedback, and Phaser/React vendor splitting | Technical implementation record | VERIFIED for current build/browser scope; Phaser vendor and device budgets remain open; save schema unchanged | GAME_CANVAS, VITE_CONFIG, PERFORMANCE_PLAN, TESTING_REPORT |
-| CL-016 | Three selected Visual Anchor references, separate 960×540 Havenwood far-background WebP with vector fallback, and small-screen status flow | Visual/technical implementation record | Scoped Chromium browser V1/mobile verified; concept defects, licences, full art/audio, hardware mobile and full WebGL remain unresolved; no new story canon | ASSET_MANIFEST, VISUAL_PRODUCTION_PLAN, TESTING_REPORT |
-| CL-017 | Assistant-proposed Eira reference and 232×284 React dialogue-portrait WebP with initial fallback; not user-selected/final art approved | Visual/technical implementation record | Scoped Chromium browser V2 verified only for dialogue use; high-zoom artefacts/licence and remaining cast art unresolved. A derived world sprite failed readability QC and was removed; no new story canon or save change | ASSET_MANIFEST, VISUAL_PRODUCTION_PLAN, TESTING_REPORT |
+| CL-007 | React overlay + Phaser runtime + versioned IndexedDB architecture | Superseded 2D technical decision | Historical only; Phaser runtime deleted | TECHNICAL_ARCHITECTURE, docs/2D_REMOVAL |
+| CL-008 | Earlier autonomous-continuation authorization | Historical authorization record | This task’s explicit delete-now decision governs current scope | docs/2D_REMOVAL |
+| CL-009 | A0 graybox and A1 prototype local persistence | Removed 2D implementation record | Historical only; no current pass or runtime | TESTING_REPORT, CONTENT_STATUS |
+| CL-010 | Creator appearance, six graybox maps, NPC/dialogue/quest/journal/relationship routes and waystone travel | Removed 2D implementation record | Historical only; current 3D has one map and scoped interactions | CONTENT_STATUS, docs/2D_REMOVAL |
+| CL-011 | Save schema 2 at game 0.3.0 with schema-1 migration/recovery | Removed 2D technical record | Not loaded or converted by current 3D; earlier-3D schema migration is separate | SaveStore3D, docs/2D_REMOVAL |
+| CL-012 | Flag-awakened normal skitters with light/heavy/dodge/block, knockout recovery and one-time rewards | Removed 2D implementation record | Historical only; current 3D has one Briarling encounter | CONTENT_STATUS, docs/2D_REMOVAL |
+| CL-013 | Verdant Pulse tutorial, ordered root seals, Roots/Arena sanctuaries and three-phase Thornwarden | Removed 2D implementation record | Historical only; current 3D has Pulse and one linear waystone/root gate | CONTENT_STATUS, docs/2D_REMOVAL |
+| CL-014 | Real first-chapter ending, ending save/reload, post-chapter dialogue/travel and no cleared-boss respawn | Removed 2D implementation record | Not available in current 3D; gate-slice completion is not this ending | CONTENT_STATUS, docs/2D_REMOVAL |
+| CL-015 | Lazy GameRuntime loading, cancellation/error feedback, and Phaser/React vendor splitting | Removed 2D technical record | Historical only; current Vite chunks are recorded separately | TECHNICAL_ARCHITECTURE, TESTING_REPORT |
+| CL-016 | Visual Anchor references, Havenwood far-background WebP and small-screen status flow | Removed 2D asset/implementation record | Asset files deleted; no current runtime integration or passing asset suite | ASSET_MANIFEST, docs/2D_REMOVAL |
+| CL-017 | Assistant-proposed Eira reference and React dialogue-portrait WebP | Removed 2D asset/implementation record | Asset files deleted; no current portrait route or licence approval | ASSET_MANIFEST, docs/2D_REMOVAL |
+| CL-018 | Web-first Babylon.js/Havok runtime with React/strict TypeScript/Vite | Current technical decision | Default `/` and only supported runtime; earlier 2D/Godot selections superseded | TECHNICAL_ARCHITECTURE, CURRENT_STATUS, 3D_WEB_PRODUCTION_PLAN |
+| CL-019 | Schema-3 3D increment with shared creator appearance, Eira/Orren, Briarling combat, and deterministic cinematic | Superseded 3D implementation record | Earlier-3D migration retained; current write format is schema 4 | CURRENT_STATUS, CONTENT_STATUS, TESTING_REPORT |
+| CL-020 | Schema 4 at `0.4.0-3d.4`, world clock, Kael/Mira scoped interactions, and Mira’s real 30-minute rest | Current implementation record | 30/30 unit and 7/7 default-route browser scenarios pass for narrow scope; pickup quests/rewards remain absent | CURRENT_STATUS, CONTENT_STATUS, TESTING_REPORT |
+| CL-021 | Delete the old 2D runtime/assets/tests and make 3D the default | Explicit user scope decision | Implemented; accepted loss of old chapter/boss/ending/recovery coverage is not 3D parity | docs/2D_REMOVAL, CURRENT_STATUS |
 
-## 22. Section boundary and handoff
+## 22. Current section boundary and handoff
 
-- **Current implemented boundary:** A0 foundation; schema-2 local persistence; creator/saved appearance; six Verdant Reach graybox maps; current NPC/dialogue/quest/journal/relationship routes; two normal encounters; Verdant Pulse and its real tutorial; ability gates; Roots puzzle/checkpoints; three-phase Thornwarden; a real first-chapter ending with post-chapter save/reload/travel; lazy/vendor-split loading; and scoped Havenwood background/Eira dialogue-portrait/mobile-layout increments. The rejected Eira world sprite is not part of this boundary.
-- **Next major dependency:** review/revise Eira portrait artefacts and licences, produce remaining NPC portraits one at a time, correct/approve the clean map/16:9 Havenwood references and modular rig, profile combat/boss/device scenarios, and continue remaining B3 cinematic/presentation acceptance and B5 living-world foundations—weather, reusable events, deeper secrets/reactions, and production-readiness review. Later canon volumes continue alongside dependent content.
-- **Unresolved decisions:** Final rendering/scale targets, final font licences, exact regional geography, full Signature catalogue, complete story reveals, Uncrowned biography and powers, New Game Plus carry-over rules, and supported device matrix.
-- **New canon introduced by runtime increments:** Verdant Pulse’s current graybox costs/timings, root-seal order, sanctuary behavior, Thornwarden’s current three-phase pattern set, and the first-chapter ending text are implementation records, not approval of the complete Veyra/story canon. The optional moss-skitter/root-skitter content does not establish the later bestiary.
-- **Relevant dependencies:** Current chapter route → presentation/living-world stabilization → reusable expansion systems → later regions/full story → mastery/endgame → optional New Game Plus.
+- **Removed 2D boundary:** The former schema-2 local persistence, six Verdant Reach graybox maps, side-quest routes, two normal encounters, Signature tutorial, Roots puzzle/checkpoints, three-phase Thornwarden, first-chapter ending/post-chapter travel, lazy Phaser loading, and scoped 2D background/portrait increments were deleted by explicit user decision. They are historical records, not current functionality or verification.
+- **Current 3D boundary:** `CURRENT_STATUS.md` is authoritative. Default `/` implements one Havenwood map; live creator/appearance; Eira, Orren, Kael, and Mira scoped interactions; Orren/Mira relationship/journal records; Mira’s real resource rest and 30-minute world-clock advancement; one Briarling; scoped combat/gates; schema-4 local saves with earlier-3D migration; synthesized audio; and deterministic cinematic PNG capture. It does not establish chapter parity.
+- **Next major dependency:** build real Old Watchtower and Whispering Forest pickup routes before offering Kael/Mira quests and rewards; then rebuild remaining chapter maps/mechanics/Roots/Thornwarden/conclusion natively in 3D. Save recovery/deletion UI, accessibility, video export, hardware/device, and long-session acceptance follow in dependency order.
+- **Unresolved decisions:** Final rendering/scale targets, final font/asset licences, exact regional geography, full Signature catalogue, complete story reveals, Uncrowned biography and powers, New Game Plus carry-over rules, supported device matrix, performance budgets, and whether any deleted-2D save import is ever desired. No such importer exists now.
+- **New canon introduced by runtime increments:** Current Pulse costs/timings, Orren/Mira relationship/journal branches, Mira’s rest rule, and the schema-4 world clock are scoped implementation records, not approval of the complete Veyra/story canon. Former root-seal order, sanctuary behavior, Thornwarden patterns, and chapter-ending text belong to removed 2D history unless separately reapproved for 3D.
+- **Relevant dependencies:** Current 3D slice → real NPC pickup/reward routes → remaining chapter content → presentation/accessibility/recovery/device stabilization → reusable expansion systems → later regions/full story → mastery/endgame → optional New Game Plus.
 
-**Verification is scoped: 44 unit tests in 15 files, 19 Canvas browser scenarios, and 1 WebGL smoke scenario pass; strict typecheck and production build pass with no large-chunk warning. The current graybox first-chapter gameplay route and its real chapter ending are verified for their documented scope. Lazy/vendor loading, the scoped Havenwood background/Eira portrait fallbacks, and mobile status non-overlap have Chromium browser evidence only. No full B1/B2/B3/B4 milestone, full expansion feature, full-story ending, final asset set, endgame system, or full game is claimed complete.**
+**Current verification is 30/30 unit tests in 6 files, 7/7 default-route Chromium/WebGL scenarios in 3.0 minutes, strict typecheck, and a 626-module production build. Fresh SwiftShader performance samples are diagnostic only. No full milestone, full expansion feature, full chapter, full-story ending, final asset set, endgame system, hardware certification, video export, or full game is claimed complete.**
